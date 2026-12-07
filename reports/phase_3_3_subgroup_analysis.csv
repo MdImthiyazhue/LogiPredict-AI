@@ -1,0 +1,14 @@
+subgroup_dimension,subgroup_value,sample_size,share_pct,delay_prevalence_pct,accuracy,precision,recall,f1_score,roc_auc,brier_score
+shipping_mode,First Class,1973,15.1,100.0,1.0,1.0,1.0,1.0,,0.0
+shipping_mode,Same Day,731,5.59,53.9,1.0,1.0,1.0,1.0,1.0,0.0015
+shipping_mode,Second Class,2586,19.79,80.55,0.8055,0.8055,1.0,0.8923,0.5138,0.1569
+shipping_mode,Standard Class,7778,59.52,39.51,0.6049,0.0,0.0,0.0,0.5045,0.2393
+customer_segment,Consumer,6771,51.81,57.32,0.7252,0.9014,0.5844,0.7091,0.7749,0.1742
+customer_segment,Corporate,3935,30.11,57.31,0.7324,0.8923,0.6062,0.7219,0.7832,0.173
+customer_segment,Home Office,2362,18.07,58.72,0.7197,0.9006,0.5876,0.7112,0.7845,0.1726
+order_time_of_day,afternoon,3266,24.99,59.55,0.7174,0.8955,0.5949,0.7149,0.7608,0.178
+order_time_of_day,evening,3285,25.14,60.58,0.7269,0.9094,0.6101,0.7302,0.7727,0.1724
+order_time_of_day,morning,3252,24.89,54.83,0.7291,0.8855,0.581,0.7017,0.7881,0.1732
+order_time_of_day,night,3265,24.98,55.28,0.732,0.9022,0.5778,0.7045,0.7889,0.1705
+market,Europe,7689,58.84,57.28,0.7294,0.9001,0.5933,0.7152,0.7796,0.1727
+market,Pacific Asia,5379,41.16,57.98,0.7221,0.8961,0.589,0.7108,0.7774,0.1747

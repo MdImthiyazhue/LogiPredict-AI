@@ -1,0 +1,45 @@
+feature_name,data_type,feature_category,train_cardinality,val_cardinality,test_cardinality,missing_count_train,missing_count_val,missing_count_test,sample_value
+order_id,int64,Identifier,39950,9876,13068,0,0,0,1
+items_in_order,int64,Numerical Predictor,5,5,5,0,0,0,1
+total_quantity,int64,Numerical Predictor,24,22,21,0,0,0,1
+order_total_value,float64,Numerical Predictor,26122,7876,4644,0,0,0,239.98
+gross_order_value,float64,Numerical Predictor,5611,2597,1641,0,0,0,299.98
+total_discount,float64,Numerical Predictor,7771,3609,2602,0,0,0,60.0
+average_item_price,float64,Numerical Predictor,1664,1009,635,0,0,0,299.98
+average_discount_rate,float64,Numerical Predictor,217,203,199,0,0,0,0.2
+total_order_profit,float64,Numerical Predictor,26617,8746,9524,0,0,0,88.79
+unique_categories,int64,Numerical Predictor,5,5,5,0,0,0,1
+unique_departments,int64,Numerical Predictor,5,5,5,0,0,0,1
+unique_products,int64,Numerical Predictor,5,5,5,0,0,0,1
+order_date,object,Timestamp,39950,9876,13068,0,0,0,2015-01-01 00:00:00
+shipping_mode,object,Low-Cardinality Categorical,4,4,4,0,0,0,Standard Class
+days_for_shipment_scheduled,int64,Numerical Predictor,4,4,4,0,0,0,4
+customer_segment,object,Low-Cardinality Categorical,3,3,3,0,0,0,Consumer
+customer_country,object,Low-Cardinality Categorical,2,2,2,0,0,0,EE. UU.
+customer_state,object,High-Cardinality Categorical,44,44,44,0,0,0,NC
+customer_city,object,High-Cardinality Categorical,562,560,559,0,0,0,Hickory
+customer_zipcode,int64,High-Cardinality Categorical,995,987,982,0,0,0,28601
+market,object,Low-Cardinality Categorical,5,5,2,0,0,0,LATAM
+order_region,object,High-Cardinality Categorical,23,17,7,0,0,0,Central America
+order_country,object,High-Cardinality Categorical,164,104,42,0,0,0,México
+order_state,object,High-Cardinality Categorical,1062,507,291,0,0,0,Distrito Federal
+order_city,object,High-Cardinality Categorical,3491,1135,1543,0,0,0,Mexico City
+type,object,Low-Cardinality Categorical,4,4,4,0,0,0,CASH
+latitude,float64,Numerical Predictor,8021,5021,6939,0,0,0,35.77666092
+longitude,float64,Numerical Predictor,4123,2757,2748,0,0,0,-81.36262512
+late_delivery_risk,int64,Target,2,2,2,0,0,0,0
+order_year,int64,Numerical Predictor,2,1,2,0,0,0,2015
+order_month,int64,Numerical Predictor,12,6,7,0,0,0,1
+order_quarter,int64,Numerical Predictor,4,2,3,0,0,0,1
+order_day,int64,Numerical Predictor,31,31,31,0,0,0,1
+order_dayofweek,int64,Numerical Predictor,7,7,7,0,0,0,3
+order_hour,int64,Numerical Predictor,24,24,24,0,0,0,0
+is_weekend,int64,Numerical Predictor,2,2,2,0,0,0,0
+order_time_of_day,object,Low-Cardinality Categorical,4,4,4,0,0,0,night
+is_expedited_shipping,int64,Numerical Predictor,2,2,2,0,0,0,0
+is_multi_item_order,int64,Numerical Predictor,2,2,2,0,0,0,0
+average_quantity_per_item,float64,Numerical Predictor,41,39,37,0,0,0,1.0
+effective_discount_ratio,float64,Numerical Predictor,2215,1841,1578,0,0,0,0.2
+order_profit_margin,float64,Numerical Predictor,9517,4999,3707,0,0,0,0.37
+is_domestic_destination,int64,Numerical Predictor,2,1,1,0,0,0,0
+is_same_state,int64,Numerical Predictor,1,1,1,0,0,0,0

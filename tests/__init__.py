@@ -1,0 +1,2 @@
+"""LogiPredict AI test suite."""
+

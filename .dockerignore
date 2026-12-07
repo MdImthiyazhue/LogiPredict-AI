@@ -1,0 +1,12 @@
+# The build context is the project root, and only these paths are needed by the backend image.
+*
+!backend/
+!src/
+!models/
+!reports/*.md
+!reports/*.csv
+!knowledge/*.md
+!data/features/
+**/__pycache__/
+backend/tests/
+models/random_forest_champion.joblib

@@ -1,0 +1,170 @@
+{
+  "phase": "3.2",
+  "benchmark_timestamp": "2026-11-05T15:10:58.318261+00:00",
+  "champion_model": "CatBoost",
+  "champion_metrics": {
+    "model_name": "CatBoost",
+    "roc_auc": 0.7738,
+    "pr_auc": 0.8523,
+    "f1": 0.7012,
+    "accuracy": 0.7206,
+    "precision": 0.8898,
+    "recall": 0.5786,
+    "balanced_accuracy": 0.7425,
+    "brier_score": 0.1767,
+    "train_time_seconds": 45.58,
+    "latency_ms_per_1k": 4.04
+  },
+  "models_benchmarked": [
+    "CatBoost",
+    "XGBoost",
+    "LightGBM",
+    "Random Forest",
+    "Logistic Regression (Baseline)"
+  ],
+  "best_hyperparameters": {
+    "random_forest": {
+      "n_estimators": 150,
+      "max_depth": 11,
+      "min_samples_split": 3,
+      "min_samples_leaf": 1
+    },
+    "xgboost": {
+      "n_estimators": 100,
+      "max_depth": 4,
+      "learning_rate": 0.14290885785088342,
+      "subsample": 0.9081106602001054,
+      "colsample_bytree": 0.753084777669569
+    },
+    "lightgbm": {
+      "n_estimators": 150,
+      "max_depth": 5,
+      "num_leaves": 34,
+      "learning_rate": 0.0464286534970369,
+      "subsample": 0.9071843772879823,
+      "colsample_bytree": 0.7891883316733973
+    },
+    "catboost": {
+      "iterations": 150,
+      "depth": 7,
+      "learning_rate": 0.04954478486295863,
+      "l2_leaf_reg": 5.680612190600297
+    }
+  },
+  "optimal_thresholds_champion": {
+    "best_f1": {
+      "threshold": 0.35,
+      "accuracy": 0.5937,
+      "balanced_accuracy": 0.5313,
+      "precision": 0.5824,
+      "recall": 0.9995,
+      "f1_score": 0.736,
+      "specificity": 0.0631,
+      "fpr": 0.9369,
+      "fnr": 0.0005,
+      "true_positives": 5593.0,
+      "true_negatives": 270.0,
+      "false_positives": 4010.0,
+      "false_negatives": 3.0
+    },
+    "best_recall_precision_gte_80": {
+      "achievable": true,
+      "metrics": {
+        "threshold": 0.42,
+        "accuracy": 0.7092,
+        "balanced_accuracy": 0.7212,
+        "precision": 0.814,
+        "recall": 0.631,
+        "f1_score": 0.7109,
+        "specificity": 0.8114,
+        "fpr": 0.1886,
+        "fnr": 0.369,
+        "true_positives": 3531.0,
+        "true_negatives": 3473.0,
+        "false_positives": 807.0,
+        "false_negatives": 2065.0
+      }
+    },
+    "best_precision_recall_gte_60": {
+      "achievable": true,
+      "metrics": {
+        "threshold": 0.42,
+        "accuracy": 0.7092,
+        "balanced_accuracy": 0.7212,
+        "precision": 0.814,
+        "recall": 0.631,
+        "f1_score": 0.7109,
+        "specificity": 0.8114,
+        "fpr": 0.1886,
+        "fnr": 0.369,
+        "true_positives": 3531.0,
+        "true_negatives": 3473.0,
+        "false_positives": 807.0,
+        "false_negatives": 2065.0
+      }
+    }
+  },
+  "feature_summary": {
+    "total_predictors": 35,
+    "numerical_features_count": 25,
+    "categorical_features_count": 10,
+    "excluded_features": [
+      "order_id",
+      "late_delivery_risk",
+      "order_date",
+      "total_order_profit",
+      "order_year",
+      "order_profit_margin",
+      "order_state",
+      "order_city",
+      "customer_zipcode"
+    ]
+  },
+  "data_summary": {
+    "train_samples": 39950,
+    "val_samples": 9876,
+    "test_set_status": "UNTOUCHED - strictly held out for final evaluation"
+  },
+  "top_shap_features": [
+    {
+      "feature": "shipping_mode",
+      "mean_abs_shap": 1.3936178798623484
+    },
+    {
+      "feature": "days_for_shipment_scheduled",
+      "mean_abs_shap": 0.29441716521609945
+    },
+    {
+      "feature": "is_expedited_shipping",
+      "mean_abs_shap": 0.24116823987752908
+    },
+    {
+      "feature": "order_hour",
+      "mean_abs_shap": 0.22178765233987685
+    },
+    {
+      "feature": "order_time_of_day",
+      "mean_abs_shap": 0.043484300159694206
+    },
+    {
+      "feature": "average_discount_rate",
+      "mean_abs_shap": 0.013830664521718827
+    },
+    {
+      "feature": "order_total_value",
+      "mean_abs_shap": 0.013677854479016384
+    },
+    {
+      "feature": "total_discount",
+      "mean_abs_shap": 0.009279056387329145
+    },
+    {
+      "feature": "latitude",
+      "mean_abs_shap": 0.009161813546717277
+    },
+    {
+      "feature": "longitude",
+      "mean_abs_shap": 0.009087013599967747
+    }
+  ]
+}

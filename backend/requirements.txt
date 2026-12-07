@@ -1,0 +1,39 @@
+# Everything needed to run the API and the copilot.
+# Training and test dependencies are in the root requirements.txt.
+
+# API
+fastapi~=0.165
+uvicorn[standard]~=0.55
+pydantic~=2.14
+python-multipart>=0.0.34
+python-dotenv~=1.2
+httpx~=0.29
+
+# Data
+sqlalchemy~=2.1
+psycopg2-binary~=2.9
+pandas==2.2.2
+numpy~=2.4
+
+# Prediction model (the saved models were written with these versions)
+catboost==1.2.10
+scikit-learn==1.5.1
+joblib~=1.5
+
+# Copilot
+langgraph~=1.2
+langchain-core~=1.9
+langchain-text-splitters~=1.2
+langchain-anthropic~=1.9
+langchain-openai~=1.8
+langchain-google-genai~=4.5
+langchain-groq~=1.2
+langchain-ollama~=1.2
+sqlglot~=30.38
+
+# Retrieval
+langchain-chroma~=1.2
+chromadb~=1.5
+fastembed~=0.9
+rank-bm25~=0.2
+pypdf~=7.3

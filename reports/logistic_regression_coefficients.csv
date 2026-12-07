@@ -1,0 +1,841 @@
+feature,coefficient,abs_coefficient,direction
+shipping_mode_First Class,2.8981632568230196,2.8981632568230196,Increases Risk
+shipping_mode_Same Day,-2.5441213496405166,2.5441213496405166,Decreases Risk
+shipping_mode_Standard Class,-0.9914495345328224,0.9914495345328224,Decreases Risk
+shipping_mode_Second Class,0.836799372573322,0.836799372573322,Increases Risk
+is_expedited_shipping,0.7711589150502075,0.7711589150502075,Increases Risk
+customer_city_Chula Vista,-0.5629647187288942,0.5629647187288942,Decreases Risk
+customer_city_Jamaica,-0.4727929385897801,0.4727929385897801,Decreases Risk
+customer_city_Victorville,0.4539085453411402,0.4539085453411402,Increases Risk
+customer_city_Tustin,0.42342198295606415,0.42342198295606415,Increases Risk
+customer_city_Denton,0.41445478510429484,0.41445478510429484,Increases Risk
+customer_city_Hamilton,-0.37514469263261246,0.37514469263261246,Decreases Risk
+customer_city_Orlando,0.3659788887074858,0.3659788887074858,Increases Risk
+customer_city_Costa Mesa,-0.36171055579443706,0.36171055579443706,Decreases Risk
+customer_city_Peoria,0.35565432025446714,0.35565432025446714,Increases Risk
+customer_city_El Paso,-0.349599361468546,0.349599361468546,Decreases Risk
+order_country_Kenia,-0.3427584685016525,0.3427584685016525,Decreases Risk
+customer_city_Bellflower,0.3377163888338739,0.3377163888338739,Increases Risk
+customer_city_Tallahassee,-0.3338693951878085,0.3338693951878085,Decreases Risk
+order_country_Finlandia,-0.3320378806867887,0.3320378806867887,Decreases Risk
+customer_city_Denver,-0.3316662334440971,0.3316662334440971,Decreases Risk
+customer_city_Madera,-0.3249340149154171,0.3249340149154171,Decreases Risk
+customer_city_West Chester,0.32196137663152574,0.32196137663152574,Increases Risk
+customer_city_Michigan City,-0.31678394592612413,0.31678394592612413,Decreases Risk
+customer_city_Fayetteville,0.30740982585486043,0.30740982585486043,Increases Risk
+order_country_Benín,-0.3067406505941058,0.3067406505941058,Decreases Risk
+customer_city_Bayamon,0.2987931289788187,0.2987931289788187,Increases Risk
+customer_city_Escondido,-0.2985569573214873,0.2985569573214873,Decreases Risk
+customer_city_Amarillo,0.29432715706957174,0.29432715706957174,Increases Risk
+customer_city_Pico Rivera,-0.29007232647494385,0.29007232647494385,Decreases Risk
+order_country_Mozambique,0.28817297962993466,0.28817297962993466,Increases Risk
+customer_city_Oxnard,-0.2875389292406553,0.2875389292406553,Decreases Risk
+customer_city_Decatur,0.2846012709789118,0.2846012709789118,Increases Risk
+customer_city_Des Plaines,-0.28392355998184376,0.28392355998184376,Decreases Risk
+customer_city_Plano,0.2811624758083822,0.2811624758083822,Increases Risk
+customer_city_Richardson,0.2806760213354246,0.2806760213354246,Increases Risk
+customer_city_Saint Paul,0.27938678525008215,0.27938678525008215,Increases Risk
+customer_city_Sunnyvale,0.2748626742563662,0.2748626742563662,Increases Risk
+customer_city_Rancho Cucamonga,0.2693649427119957,0.2693649427119957,Increases Risk
+customer_city_Long Beach,0.26767323367996615,0.26767323367996615,Increases Risk
+customer_city_Warren,-0.26662399271374426,0.26662399271374426,Decreases Risk
+customer_city_Lawrence,-0.2645929751991197,0.2645929751991197,Decreases Risk
+customer_city_Marrero,-0.2622934629879133,0.2622934629879133,Decreases Risk
+customer_city_Granada Hills,-0.26092019902929164,0.26092019902929164,Decreases Risk
+customer_city_Carson,-0.26037443095336077,0.26037443095336077,Decreases Risk
+order_country_Panamá,-0.2598271295804891,0.2598271295804891,Decreases Risk
+customer_city_Greeley,0.2564317706375682,0.2564317706375682,Increases Risk
+customer_city_Temecula,-0.25637079682278313,0.25637079682278313,Decreases Risk
+customer_city_Ann Arbor,0.25526302105840415,0.25526302105840415,Increases Risk
+customer_city_Brandon,0.25365310226880494,0.25365310226880494,Increases Risk
+customer_city_Chesapeake,0.24445659189354238,0.24445659189354238,Increases Risk
+customer_city_Bridgeton,0.24133473102029018,0.24133473102029018,Increases Risk
+customer_city_Stockton,0.24106049922703815,0.24106049922703815,Increases Risk
+order_country_Togo,-0.24062345989831227,0.24062345989831227,Decreases Risk
+customer_city_Virginia Beach,0.23985400148224859,0.23985400148224859,Increases Risk
+customer_city_Norfolk,-0.2398237558194567,0.2398237558194567,Decreases Risk
+customer_city_West Jordan,-0.23934629226189558,0.23934629226189558,Decreases Risk
+order_country_Camerún,-0.2391193241589513,0.2391193241589513,Decreases Risk
+customer_city_La Mirada,0.23884971996322243,0.23884971996322243,Increases Risk
+customer_city_Lynn,0.23602374175848043,0.23602374175848043,Increases Risk
+customer_city_Frankfort,-0.23586582726169117,0.23586582726169117,Decreases Risk
+customer_city_Quincy,0.23577106412623453,0.23577106412623453,Increases Risk
+customer_city_Dorchester Center,-0.23523933776289926,0.23523933776289926,Decreases Risk
+customer_city_Lithonia,0.2340105142924566,0.2340105142924566,Increases Risk
+customer_city_Encinitas,0.23254846670101456,0.23254846670101456,Increases Risk
+customer_city_Flushing,0.23192968042293294,0.23192968042293294,Increases Risk
+order_country_Noruega,0.23116879067485133,0.23116879067485133,Increases Risk
+customer_state_NM,0.23113480735037792,0.23113480735037792,Increases Risk
+customer_city_Manati,-0.23109527918416542,0.23109527918416542,Decreases Risk
+order_country_Yemen,0.23025497931890984,0.23025497931890984,Increases Risk
+customer_city_Glendale,-0.2299280235645749,0.2299280235645749,Decreases Risk
+order_time_of_day_afternoon,0.22908096223910765,0.22908096223910765,Increases Risk
+customer_city_Hayward,-0.22861132328671982,0.22861132328671982,Decreases Risk
+customer_city_Lompoc,0.22826580028097054,0.22826580028097054,Increases Risk
+customer_city_Elk Grove,0.22521167721605406,0.22521167721605406,Increases Risk
+customer_city_Woonsocket,-0.22444437742663417,0.22444437742663417,Decreases Risk
+order_country_República Democrática del Congo,0.22408054087150772,0.22408054087150772,Increases Risk
+customer_city_Algonquin,0.22366333880079528,0.22366333880079528,Increases Risk
+customer_city_Fountain Valley,-0.2223958956165827,0.2223958956165827,Decreases Risk
+customer_city_Arecibo,0.2222276272627824,0.2222276272627824,Increases Risk
+customer_state_WV,-0.2211771761961536,0.2211771761961536,Decreases Risk
+order_country_Hungría,0.21728495179302043,0.21728495179302043,Increases Risk
+order_country_Venezuela,0.21714710631502496,0.21714710631502496,Increases Risk
+order_country_Portugal,-0.21539765080090667,0.21539765080090667,Decreases Risk
+customer_city_Carmichael,-0.21473092866055948,0.21473092866055948,Decreases Risk
+customer_city_Dearborn,0.2145889421364323,0.2145889421364323,Increases Risk
+customer_city_South San Francisco,-0.2140211216239699,0.2140211216239699,Decreases Risk
+customer_city_Stamford,0.21396600348880798,0.21396600348880798,Increases Risk
+customer_city_Irvington,0.21345436330480616,0.21345436330480616,Increases Risk
+customer_city_South El Monte,0.2134336435153426,0.2134336435153426,Increases Risk
+customer_city_South Ozone Park,-0.21336450255953707,0.21336450255953707,Decreases Risk
+customer_city_Aurora,-0.21326297327017968,0.21326297327017968,Decreases Risk
+customer_city_New Haven,-0.21275522896956978,0.21275522896956978,Decreases Risk
+customer_city_Baltimore,0.21241605525116738,0.21241605525116738,Increases Risk
+customer_city_Crystal Lake,0.21230587558100864,0.21230587558100864,Increases Risk
+customer_city_Winter Park,-0.2116867185549212,0.2116867185549212,Decreases Risk
+customer_city_Cupertino,0.20885674780656047,0.20885674780656047,Increases Risk
+customer_city_Houston,-0.20853692171313076,0.20853692171313076,Decreases Risk
+order_country_Ghana,0.20844233495968062,0.20844233495968062,Increases Risk
+customer_city_Fairfield,0.2067402307468513,0.2067402307468513,Increases Risk
+customer_city_Troy,-0.20620710178988932,0.20620710178988932,Decreases Risk
+customer_city_New Braunfels,0.2061582094093172,0.2061582094093172,Increases Risk
+customer_city_Ewa Beach,-0.20540010080813395,0.20540010080813395,Decreases Risk
+customer_city_Westerville,0.2050944755745287,0.2050944755745287,Increases Risk
+customer_city_El Centro,-0.20473803529716125,0.20473803529716125,Decreases Risk
+customer_city_Saint Louis,0.2045904852560014,0.2045904852560014,Increases Risk
+order_country_Jamaica,-0.2034719597957784,0.2034719597957784,Decreases Risk
+customer_city_Bensalem,-0.20303115661584084,0.20303115661584084,Decreases Risk
+customer_city_Clovis,0.2025665398057795,0.2025665398057795,Increases Risk
+customer_city_Garden Grove,-0.20013351499041282,0.20013351499041282,Decreases Risk
+customer_city_Hawthorne,-0.19882651789607622,0.19882651789607622,Decreases Risk
+customer_city_Lakewood,-0.19815877275203364,0.19815877275203364,Decreases Risk
+customer_city_Pittsburg,-0.19790913691012083,0.19790913691012083,Decreases Risk
+customer_city_Roseville,0.19664366336175015,0.19664366336175015,Increases Risk
+customer_city_Strongsville,-0.19651288422981064,0.19651288422981064,Decreases Risk
+order_country_Jordania,-0.19591607030025865,0.19591607030025865,Decreases Risk
+customer_state_MN,0.1955632876494001,0.1955632876494001,Increases Risk
+customer_city_Woodbridge,-0.19547622964166048,0.19547622964166048,Decreases Risk
+customer_city_Ballwin,-0.19317523179865498,0.19317523179865498,Decreases Risk
+customer_city_Chandler,-0.19311907044915974,0.19311907044915974,Decreases Risk
+order_country_Sudán,-0.1917067158407294,0.1917067158407294,Decreases Risk
+customer_city_Hagerstown,-0.1904960242608768,0.1904960242608768,Decreases Risk
+order_country_Turkmenistán,0.18836437425353092,0.18836437425353092,Increases Risk
+order_time_of_day_evening,0.18816702694321247,0.18816702694321247,Increases Risk
+customer_state_LA,-0.18755229400401618,0.18755229400401618,Decreases Risk
+customer_city_San Ramon,0.18734218031264213,0.18734218031264213,Increases Risk
+customer_city_San Diego,-0.18718236402737914,0.18718236402737914,Decreases Risk
+customer_city_Littleton,0.1868686784182449,0.1868686784182449,Increases Risk
+customer_city_Buena Park,0.18588683595535907,0.18588683595535907,Increases Risk
+customer_city_Rome,-0.18530365052456485,0.18530365052456485,Decreases Risk
+order_country_Mali,0.18512747279623953,0.18512747279623953,Increases Risk
+customer_city_New Orleans,0.18284389471197238,0.18284389471197238,Increases Risk
+order_country_Polonia,-0.1805581661223238,0.1805581661223238,Decreases Risk
+customer_city_Lenoir,-0.18046883098320038,0.18046883098320038,Decreases Risk
+customer_city_Morristown,-0.18028760576258857,0.18028760576258857,Decreases Risk
+customer_city_Columbus,0.1795534528217531,0.1795534528217531,Increases Risk
+order_country_Taiwán,-0.17906916077610033,0.17906916077610033,Decreases Risk
+customer_city_Apopka,-0.17824059504085998,0.17824059504085998,Decreases Risk
+customer_city_Baytown,-0.1763949066732132,0.1763949066732132,Decreases Risk
+customer_city_Round Rock,-0.1761888046405758,0.1761888046405758,Decreases Risk
+customer_city_Harlingen,-0.17558626053220702,0.17558626053220702,Decreases Risk
+customer_city_Wheeling,-0.1755809414086019,0.1755809414086019,Decreases Risk
+order_country_Corea del Sur,0.1754891609516025,0.1754891609516025,Increases Risk
+customer_city_Colorado Springs,0.1753689381943065,0.1753689381943065,Increases Risk
+customer_city_Federal Way,0.17484855451781234,0.17484855451781234,Increases Risk
+order_country_Ruanda,0.17465169755733606,0.17465169755733606,Increases Risk
+customer_city_Anaheim,0.1744206205889915,0.1744206205889915,Increases Risk
+customer_city_Atlanta,-0.17321494134873391,0.17321494134873391,Decreases Risk
+customer_city_El Cajon,0.17306429004079113,0.17306429004079113,Increases Risk
+customer_city_Marietta,-0.17241604700583343,0.17241604700583343,Decreases Risk
+order_country_Madagascar,-0.17219911181342828,0.17219911181342828,Decreases Risk
+customer_city_Mililani,0.1711823656917442,0.1711823656917442,Increases Risk
+customer_city_Revere,0.17064754500634033,0.17064754500634033,Increases Risk
+customer_city_Toms River,0.17052366900308263,0.17052366900308263,Increases Risk
+customer_city_Vacaville,-0.17038167517132127,0.17038167517132127,Decreases Risk
+order_country_Reino Unido,-0.1675483069232851,0.1675483069232851,Decreases Risk
+customer_city_Hialeah,0.1664479729257255,0.1664479729257255,Increases Risk
+customer_city_San Antonio,-0.16603140688426685,0.16603140688426685,Decreases Risk
+customer_state_PA,-0.16574819909198443,0.16574819909198443,Decreases Risk
+customer_city_Blacksburg,0.16487114002790051,0.16487114002790051,Increases Risk
+customer_city_Azusa,-0.16479223097828163,0.16479223097828163,Decreases Risk
+customer_city_Cerritos,0.1644817040294317,0.1644817040294317,Increases Risk
+customer_city_Jersey City,0.1643403520345542,0.1643403520345542,Increases Risk
+order_country_Colombia,-0.16376297337463191,0.16376297337463191,Decreases Risk
+customer_city_Salem,0.16321385182590276,0.16321385182590276,Increases Risk
+customer_city_Santa Cruz,0.16313329241552738,0.16313329241552738,Increases Risk
+customer_city_Guaynabo,-0.16286686933347833,0.16286686933347833,Decreases Risk
+order_country_Chile,0.16270433945616777,0.16270433945616777,Increases Risk
+customer_city_Opelousas,-0.16150736038177188,0.16150736038177188,Decreases Risk
+customer_city_Del Rio,-0.16095322216012015,0.16095322216012015,Decreases Risk
+customer_city_Clarksville,0.16062856487383664,0.16062856487383664,Increases Risk
+customer_city_Cicero,-0.15961815472525867,0.15961815472525867,Decreases Risk
+customer_city_Edinburg,-0.15956587748605044,0.15956587748605044,Decreases Risk
+customer_city_Union,0.15883772011533098,0.15883772011533098,Increases Risk
+customer_city_Greensburg,0.15846886350081255,0.15846886350081255,Increases Risk
+order_country_Senegal,-0.1580722912771214,0.1580722912771214,Decreases Risk
+customer_city_Tulare,0.15738874117906354,0.15738874117906354,Increases Risk
+customer_city_Manchester,0.15705878024229425,0.15705878024229425,Increases Risk
+customer_state_GA,0.15696944007249006,0.15696944007249006,Increases Risk
+order_country_Estonia,0.15666734962506615,0.15666734962506615,Increases Risk
+customer_city_San Bernardino,0.15659619945996284,0.15659619945996284,Increases Risk
+customer_state_TN,0.15643674639803376,0.15643674639803376,Increases Risk
+customer_city_Medina,0.1545869626156044,0.1545869626156044,Increases Risk
+customer_city_Stafford,-0.15455743750387338,0.15455743750387338,Decreases Risk
+customer_city_New Albany,0.154394390423829,0.154394390423829,Increases Risk
+customer_city_Pekin,-0.15329795251663195,0.15329795251663195,Decreases Risk
+order_country_Croacia,0.1529985960576926,0.1529985960576926,Increases Risk
+customer_city_Raleigh,0.15249106961684492,0.15249106961684492,Increases Risk
+customer_city_Wayne,-0.15215367334245145,0.15215367334245145,Decreases Risk
+customer_city_Ventura,-0.1521455818470678,0.1521455818470678,Decreases Risk
+customer_city_Diamond Bar,-0.15214417767574714,0.15214417767574714,Decreases Risk
+customer_city_Wyoming,-0.15201507638223466,0.15201507638223466,Decreases Risk
+customer_city_Carlsbad,0.15122854365140112,0.15122854365140112,Increases Risk
+customer_city_Spring Valley,0.15075252558781205,0.15075252558781205,Increases Risk
+customer_city_Kaneohe,0.15032977839500564,0.15032977839500564,Increases Risk
+customer_city_Jackson Heights,0.1492120473286122,0.1492120473286122,Increases Risk
+customer_city_Laredo,-0.1491515680033417,0.1491515680033417,Decreases Risk
+customer_city_Elyria,-0.14828850173192162,0.14828850173192162,Decreases Risk
+customer_city_South Gate,0.14639241509081666,0.14639241509081666,Increases Risk
+customer_city_Campbell,-0.14606268713667528,0.14606268713667528,Decreases Risk
+customer_city_Painesville,-0.14605513654199057,0.14605513654199057,Decreases Risk
+customer_city_Gaithersburg,-0.14430291663363687,0.14430291663363687,Decreases Risk
+customer_city_Knoxville,-0.14425990578825956,0.14425990578825956,Decreases Risk
+customer_city_Ontario,-0.14407629914590922,0.14407629914590922,Decreases Risk
+customer_city_Mount Prospect,0.14362297475781427,0.14362297475781427,Increases Risk
+customer_city_Union City,-0.1429214512516697,0.1429214512516697,Decreases Risk
+customer_city_Kent,0.14227964774000243,0.14227964774000243,Increases Risk
+customer_city_Marion,0.14225126884273087,0.14225126884273087,Increases Risk
+customer_city_Olathe,0.1413395537238196,0.1413395537238196,Increases Risk
+customer_city_New Brunswick,-0.13872187520409524,0.13872187520409524,Decreases Risk
+customer_city_Brockton,0.13840884034721487,0.13840884034721487,Increases Risk
+customer_city_Moreno Valley,-0.1382713705649436,0.1382713705649436,Decreases Risk
+customer_city_Waukegan,0.13795241056230498,0.13795241056230498,Increases Risk
+customer_city_Santa Clara,-0.13794099152829453,0.13794099152829453,Decreases Risk
+customer_city_Edison,-0.13755233655815638,0.13755233655815638,Decreases Risk
+customer_city_Lewisville,0.13751912346103942,0.13751912346103942,Increases Risk
+customer_city_Ridgewood,-0.13737334133932388,0.13737334133932388,Decreases Risk
+customer_city_Walnut,0.13690887932118204,0.13690887932118204,Increases Risk
+customer_city_Alameda,-0.13682633479717748,0.13682633479717748,Decreases Risk
+order_country_República Checa,0.13677209182848493,0.13677209182848493,Increases Risk
+customer_city_Irwin,-0.13624054706309333,0.13624054706309333,Decreases Risk
+customer_city_Antioch,-0.1350298781441113,0.1350298781441113,Decreases Risk
+customer_city_Plainfield,0.13487076531643866,0.13487076531643866,Increases Risk
+customer_city_Bountiful,0.13451261713650464,0.13451261713650464,Increases Risk
+customer_city_San Benito,0.13370236081736006,0.13370236081736006,Increases Risk
+customer_state_ND,0.13348067496034263,0.13348067496034263,Increases Risk
+customer_city_Scottsdale,0.13332429753022135,0.13332429753022135,Increases Risk
+customer_city_Chicago Heights,-0.1330548325645915,0.1330548325645915,Decreases Risk
+customer_state_UT,-0.13157900492274696,0.13157900492274696,Decreases Risk
+customer_city_Florissant,-0.1314362925512014,0.1314362925512014,Decreases Risk
+customer_city_Catonsville,0.13128244766527453,0.13128244766527453,Increases Risk
+customer_city_Pawtucket,0.13089496513791624,0.13089496513791624,Increases Risk
+customer_city_Hanover,-0.13077625083422154,0.13077625083422154,Decreases Risk
+customer_city_Summerville,0.13033503598760665,0.13033503598760665,Increases Risk
+customer_city_Taunton,-0.1299354902702388,0.1299354902702388,Decreases Risk
+customer_city_Canoga Park,0.12965613211427074,0.12965613211427074,Increases Risk
+customer_city_Perth Amboy,0.12957569524603743,0.12957569524603743,Increases Risk
+customer_city_Mesquite,0.1280324603234199,0.1280324603234199,Increases Risk
+customer_city_Paramount,-0.12782355091245198,0.12782355091245198,Decreases Risk
+customer_state_CO,-0.12731593398094893,0.12731593398094893,Decreases Risk
+customer_city_Hacienda Heights,0.1270953803404604,0.1270953803404604,Increases Risk
+order_country_Perú,-0.12707373678689138,0.12707373678689138,Decreases Risk
+order_country_Siria,0.12702135448316015,0.12702135448316015,Increases Risk
+customer_city_Lynnwood,-0.12689932436318757,0.12689932436318757,Decreases Risk
+customer_city_Lockport,0.1266813873245486,0.1266813873245486,Increases Risk
+customer_city_Memphis,-0.12652418817621242,0.12652418817621242,Decreases Risk
+customer_state_IN,-0.1264192715333363,0.1264192715333363,Decreases Risk
+order_country_Costa de Marfil,0.12607476846463486,0.12607476846463486,Increases Risk
+customer_state_TX,0.1254399288522104,0.1254399288522104,Increases Risk
+customer_city_Salinas,-0.1254386746963251,0.1254386746963251,Decreases Risk
+customer_city_Augusta,0.12516578203790704,0.12516578203790704,Increases Risk
+customer_city_Lindenhurst,0.12490066147359288,0.12490066147359288,Increases Risk
+order_country_Trinidad y Tobago,0.12472354319166619,0.12472354319166619,Increases Risk
+customer_city_Holland,0.1245015521186536,0.1245015521186536,Increases Risk
+customer_city_Cordova,0.12427866151558453,0.12427866151558453,Increases Risk
+order_time_of_day_morning,-0.12414192491352659,0.12414192491352659,Decreases Risk
+order_country_Albania,-0.12413592854875315,0.12413592854875315,Decreases Risk
+customer_country_EE. UU.,0.12204178233803532,0.12204178233803532,Increases Risk
+customer_city_Folsom,-0.12180331135361416,0.12180331135361416,Decreases Risk
+customer_city_San Francisco,0.12174805917618182,0.12174805917618182,Increases Risk
+customer_city_Fargo,0.12141926017340716,0.12141926017340716,Increases Risk
+customer_city_Williamsport,0.12139429785966674,0.12139429785966674,Increases Risk
+customer_city_San Pablo,0.12100065967500172,0.12100065967500172,Increases Risk
+customer_city_Fullerton,0.1209303858285248,0.1209303858285248,Increases Risk
+order_country_Países Bajos,-0.1206346012998213,0.1206346012998213,Decreases Risk
+customer_city_Middletown,-0.12033253586084124,0.12033253586084124,Decreases Risk
+order_country_República Dominicana,0.12030281942979419,0.12030281942979419,Increases Risk
+order_country_Irak,-0.12015797016456227,0.12015797016456227,Decreases Risk
+customer_city_North Richland Hills,-0.12001049203959238,0.12001049203959238,Decreases Risk
+order_country_Rumania,-0.11981618716843911,0.11981618716843911,Decreases Risk
+customer_city_New Castle,0.11957425511482411,0.11957425511482411,Increases Risk
+customer_city_North Tonawanda,-0.1190728630547897,0.1190728630547897,Decreases Risk
+customer_city_Hanford,0.11896196643179721,0.11896196643179721,Increases Risk
+customer_city_Orange Park,-0.11798509842085143,0.11798509842085143,Decreases Risk
+customer_city_Pacoima,-0.11747531589080273,0.11747531589080273,Decreases Risk
+order_country_Suecia,0.11697825755428626,0.11697825755428626,Increases Risk
+customer_city_Astoria,0.11684421175234966,0.11684421175234966,Increases Risk
+customer_city_Billings,-0.11658717434516712,0.11658717434516712,Decreases Risk
+customer_state_MT,-0.11658717434516712,0.11658717434516712,Decreases Risk
+customer_city_Cumberland,0.11636180326814559,0.11636180326814559,Increases Risk
+customer_city_Moline,-0.11635432748141666,0.11635432748141666,Decreases Risk
+customer_city_Canovanas,-0.1162868048021465,0.1162868048021465,Decreases Risk
+customer_city_Fontana,-0.11560789578325681,0.11560789578325681,Decreases Risk
+customer_city_Reno,-0.11486679743338749,0.11486679743338749,Decreases Risk
+customer_city_Kailua,0.11387484254701041,0.11387484254701041,Increases Risk
+customer_city_Ogden,-0.11370071015652346,0.11370071015652346,Decreases Risk
+order_country_Hong Kong,-0.11345351821238309,0.11345351821238309,Decreases Risk
+customer_city_Arlington Heights,0.11310951336823312,0.11310951336823312,Increases Risk
+order_country_España,0.11267085207228279,0.11267085207228279,Increases Risk
+customer_city_Chambersburg,-0.1123570598149474,0.1123570598149474,Decreases Risk
+customer_city_Murfreesboro,0.1118497949148929,0.1118497949148929,Increases Risk
+customer_city_Redmond,-0.11137352685110925,0.11137352685110925,Decreases Risk
+customer_city_Saint Peters,-0.11099409804244074,0.11099409804244074,Decreases Risk
+customer_city_O Fallon,0.11090846450212952,0.11090846450212952,Increases Risk
+customer_city_Hamtramck,-0.1106808303724903,0.1106808303724903,Decreases Risk
+customer_city_Massillon,0.10954066464891192,0.10954066464891192,Increases Risk
+customer_city_Placentia,-0.1086919092591164,0.1086919092591164,Decreases Risk
+customer_city_Newark,-0.10817938556077294,0.10817938556077294,Decreases Risk
+order_region_Southern Europe,-0.10777654577521173,0.10777654577521173,Decreases Risk
+customer_city_Westland,0.1074235993427677,0.1074235993427677,Increases Risk
+customer_city_Laguna Niguel,-0.10671060147735113,0.10671060147735113,Decreases Risk
+customer_city_Santa Maria,-0.10616401096043011,0.10616401096043011,Decreases Risk
+customer_city_Wilkes Barre,-0.10591080685992327,0.10591080685992327,Decreases Risk
+order_country_Azerbaiyán,-0.10578423350509623,0.10578423350509623,Decreases Risk
+customer_city_Apex,-0.10521038508587988,0.10521038508587988,Decreases Risk
+customer_city_North Hills,0.10507066040155658,0.10507066040155658,Increases Risk
+customer_city_Oak Lawn,0.10486560750473622,0.10486560750473622,Increases Risk
+customer_city_Hilliard,0.10453878640019354,0.10453878640019354,Increases Risk
+customer_state_DC,0.10421684153232143,0.10421684153232143,Increases Risk
+order_region_East Africa,0.10420774025566044,0.10420774025566044,Increases Risk
+customer_state_DE,0.103942507974541,0.103942507974541,Increases Risk
+customer_city_Longview,0.10366506852158959,0.10366506852158959,Increases Risk
+customer_city_Mchenry,-0.10364998732234672,0.10364998732234672,Decreases Risk
+customer_city_Garland,0.10359885425803018,0.10359885425803018,Increases Risk
+order_country_Israel,0.10354199868446451,0.10354199868446451,Increases Risk
+order_country_Nicaragua,0.10336576620159212,0.10336576620159212,Increases Risk
+customer_city_Levittown,-0.10289025370179093,0.10289025370179093,Decreases Risk
+customer_city_Honolulu,-0.1027362544738949,0.1027362544738949,Decreases Risk
+order_country_Uruguay,-0.10226690050016399,0.10226690050016399,Decreases Risk
+order_country_Suazilandia,0.10207990904189268,0.10207990904189268,Increases Risk
+customer_city_Riverside,0.10201016633278176,0.10201016633278176,Increases Risk
+order_region_West Africa,-0.10186595893895974,0.10186595893895974,Decreases Risk
+order_country_Zambia,0.1011855725932691,0.1011855725932691,Increases Risk
+customer_city_New Bedford,-0.10089213967421809,0.10089213967421809,Decreases Risk
+customer_city_La Puente,0.10085881002532067,0.10085881002532067,Increases Risk
+order_country_China,0.10044393424690039,0.10044393424690039,Increases Risk
+customer_city_Rio Rancho,-0.10027405805226577,0.10027405805226577,Decreases Risk
+order_country_Bélgica,0.09992723300218356,0.09992723300218356,Increases Risk
+order_country_Myanmar (Birmania),0.09959757840303901,0.09959757840303901,Increases Risk
+customer_city_Bay Shore,0.09945450594752954,0.09945450594752954,Increases Risk
+order_country_Namibia,0.0992849849264116,0.0992849849264116,Increases Risk
+customer_city_North Las Vegas,0.09920887286018597,0.09920887286018597,Increases Risk
+customer_city_Fort Washington,-0.09859677617404906,0.09859677617404906,Decreases Risk
+order_country_Uganda,0.0984820654697627,0.0984820654697627,Increases Risk
+customer_city_Lancaster,0.09824275316279604,0.09824275316279604,Increases Risk
+customer_city_Santa Fe,0.09814759254712557,0.09814759254712557,Increases Risk
+customer_city_Huntington Station,0.09814043735819561,0.09814043735819561,Increases Risk
+customer_city_Aguadilla,-0.09809890028562467,0.09809890028562467,Decreases Risk
+customer_city_Findlay,-0.09807158423768651,0.09807158423768651,Decreases Risk
+market_Africa,0.09725805386480518,0.09725805386480518,Increases Risk
+customer_city_Bartlett,0.09659815591241805,0.09659815591241805,Increases Risk
+customer_city_Trujillo Alto,0.09515454892234933,0.09515454892234933,Increases Risk
+customer_city_Charlotte,-0.09374561304059163,0.09374561304059163,Decreases Risk
+order_time_of_day_night,-0.09371431904579124,0.09371431904579124,Decreases Risk
+customer_city_Salt Lake City,0.09355582229171407,0.09355582229171407,Increases Risk
+customer_state_RI,-0.09354941228871749,0.09354941228871749,Decreases Risk
+customer_city_Muskegon,-0.09326444449831418,0.09326444449831418,Decreases Risk
+order_country_SudAfrica,-0.09302436969961994,0.09302436969961994,Decreases Risk
+order_country_República Centroafricana,0.09251658478581151,0.09251658478581151,Increases Risk
+customer_city_Bayonne,-0.09242018248604274,0.09242018248604274,Decreases Risk
+order_country_Níger,0.09209600062777323,0.09209600062777323,Increases Risk
+customer_city_Canyon Country,0.09130335664794147,0.09130335664794147,Increases Risk
+customer_city_Salina,-0.09092708014646331,0.09092708014646331,Decreases Risk
+order_country_Argentina,0.09065411403638766,0.09065411403638766,Increases Risk
+customer_city_Morrisville,-0.09050007057322805,0.09050007057322805,Decreases Risk
+customer_city_Ponce,0.09043890232380355,0.09043890232380355,Increases Risk
+customer_city_Sun Valley,-0.09015652903036467,0.09015652903036467,Decreases Risk
+customer_city_Broken Arrow,-0.08997313015070864,0.08997313015070864,Decreases Risk
+customer_city_Alpharetta,-0.0897751438456366,0.0897751438456366,Decreases Risk
+order_country_Yibuti,0.08919645734854466,0.08919645734854466,Increases Risk
+customer_city_Greenville,0.08904948674410182,0.08904948674410182,Increases Risk
+customer_city_Berwyn,-0.08895338663307495,0.08895338663307495,Decreases Risk
+customer_city_Wichita,-0.08885291316023854,0.08885291316023854,Decreases Risk
+customer_city_Carrollton,-0.08874100633855393,0.08874100633855393,Decreases Risk
+customer_city_Elmhurst,-0.08859805266324283,0.08859805266324283,Decreases Risk
+customer_city_Glenview,-0.08858362644672783,0.08858362644672783,Decreases Risk
+customer_city_West Covina,0.0885316324263619,0.0885316324263619,Increases Risk
+order_country_Túnez,0.08800764651313876,0.08800764651313876,Increases Risk
+order_country_Camboya,0.08779659840603823,0.08779659840603823,Increases Risk
+customer_city_Spokane,-0.08760684582168964,0.08760684582168964,Decreases Risk
+order_region_Canada,-0.08754968339199623,0.08754968339199623,Decreases Risk
+order_country_Canada,-0.08754968339199623,0.08754968339199623,Decreases Risk
+order_country_Bangladés,-0.08748067824982077,0.08748067824982077,Decreases Risk
+customer_city_Far Rockaway,-0.0873626858387351,0.0873626858387351,Decreases Risk
+customer_state_IL,0.08721155297793966,0.08721155297793966,Increases Risk
+customer_state_ID,-0.08708078484490453,0.08708078484490453,Decreases Risk
+customer_city_Meridian,-0.08708078484490453,0.08708078484490453,Decreases Risk
+customer_city_Jonesboro,0.08706034721318671,0.08706034721318671,Increases Risk
+customer_city_Mount Pleasant,-0.08703332714623656,0.08703332714623656,Decreases Risk
+customer_city_San Sebastian,-0.08684079788130301,0.08684079788130301,Decreases Risk
+customer_city_Buffalo,0.08649753498079314,0.08649753498079314,Increases Risk
+customer_state_HI,0.08629277266290085,0.08629277266290085,Increases Risk
+customer_city_Mission Viejo,0.08621769069678806,0.08621769069678806,Increases Risk
+order_country_Indonesia,-0.08599306763795443,0.08599306763795443,Decreases Risk
+customer_city_Lansdale,-0.08588989467118796,0.08588989467118796,Decreases Risk
+customer_city_Pasadena,-0.08579296902159998,0.08579296902159998,Decreases Risk
+customer_city_Opa Locka,0.08534002622181233,0.08534002622181233,Increases Risk
+customer_city_National City,-0.08520367687928974,0.08520367687928974,Decreases Risk
+order_country_Qatar,0.08513626935057016,0.08513626935057016,Increases Risk
+customer_state_AR,0.08495424942094267,0.08495424942094267,Increases Risk
+customer_state_OR,-0.08484030270595858,0.08484030270595858,Decreases Risk
+order_region_Western Europe,0.08468121579078741,0.08468121579078741,Increases Risk
+customer_city_Beaverton,-0.08445789849235454,0.08445789849235454,Decreases Risk
+customer_state_MD,-0.08443913858529578,0.08443913858529578,Decreases Risk
+customer_city_Sacramento,0.0842462093656499,0.0842462093656499,Increases Risk
+customer_city_Burnsville,-0.0838234976006806,0.0838234976006806,Decreases Risk
+customer_city_Santa Ana,0.0836503237250394,0.0836503237250394,Increases Risk
+customer_city_Tinley Park,-0.08335624516209714,0.08335624516209714,Decreases Risk
+customer_city_South Richmond Hill,-0.08294655264969161,0.08294655264969161,Decreases Risk
+customer_city_Methuen,0.08268836913479466,0.08268836913479466,Increases Risk
+customer_city_Baldwin Park,0.08198293269744004,0.08198293269744004,Increases Risk
+customer_city_West Orange,-0.08186911014600116,0.08186911014600116,Decreases Risk
+customer_city_Sandusky,0.08150436451900532,0.08150436451900532,Increases Risk
+customer_city_Massapequa,-0.08121848005417193,0.08121848005417193,Decreases Risk
+customer_city_Merced,-0.08112482810699419,0.08112482810699419,Decreases Risk
+customer_city_Gilroy,0.08085770735506155,0.08085770735506155,Increases Risk
+customer_city_Passaic,-0.08032591671982735,0.08032591671982735,Decreases Risk
+order_country_Tayikistán,-0.0801738343092888,0.0801738343092888,Decreases Risk
+order_country_Honduras,0.0800037764743308,0.0800037764743308,Increases Risk
+customer_city_New York,0.07985523862694462,0.07985523862694462,Increases Risk
+customer_city_Princeton,0.07962988620314856,0.07962988620314856,Increases Risk
+order_country_Eslovaquia,0.07931696999339369,0.07931696999339369,Increases Risk
+customer_city_Lodi,0.07897436948111947,0.07897436948111947,Increases Risk
+order_country_Bosnia y Herzegovina,0.07875343837045971,0.07875343837045971,Increases Risk
+customer_city_Winnetka,-0.07812329415273342,0.07812329415273342,Decreases Risk
+customer_city_Louisville,0.0780686072429425,0.0780686072429425,Increases Risk
+customer_city_La Mesa,-0.07798755409660132,0.07798755409660132,Decreases Risk
+customer_city_Henrico,0.07795200585826198,0.07795200585826198,Increases Risk
+customer_state_NJ,-0.07790026321940269,0.07790026321940269,Decreases Risk
+customer_city_Hollywood,0.07753954142123391,0.07753954142123391,Increases Risk
+order_country_Singapur,-0.07750273208154601,0.07750273208154601,Decreases Risk
+order_country_Angola,-0.07750126873820852,0.07750126873820852,Decreases Risk
+customer_country_Puerto Rico,0.07734996288496201,0.07734996288496201,Increases Risk
+customer_state_PR,0.07734996288496201,0.07734996288496201,Increases Risk
+customer_city_Jacksonville,0.07727757814816989,0.07727757814816989,Increases Risk
+order_region_Southeast Asia,0.07702071859784325,0.07702071859784325,Increases Risk
+order_country_Martinica,-0.07638774206002567,0.07638774206002567,Decreases Risk
+order_quarter,-0.07563373022414202,0.07563373022414202,Decreases Risk
+customer_city_Carlisle,0.07512005772736637,0.07512005772736637,Increases Risk
+customer_city_Normal,0.07499218561889569,0.07499218561889569,Increases Risk
+customer_city_Parkville,-0.0747385539648613,0.0747385539648613,Decreases Risk
+order_country_Kirguistán,-0.07473684670052688,0.07473684670052688,Decreases Risk
+customer_city_Seattle,-0.07459672371241291,0.07459672371241291,Decreases Risk
+customer_city_Greensboro,-0.0743072487042867,0.0743072487042867,Decreases Risk
+customer_city_Lawrenceville,0.07392830601189124,0.07392830601189124,Increases Risk
+order_country_Rusia,-0.07321870106066543,0.07321870106066543,Decreases Risk
+customer_segment_Corporate,0.07294606728701121,0.07294606728701121,Increases Risk
+order_country_Etiopía,-0.07272004760610472,0.07272004760610472,Decreases Risk
+customer_segment_Consumer,0.07252209197666394,0.07252209197666394,Increases Risk
+customer_city_Yonkers,0.0725030757406192,0.0725030757406192,Increases Risk
+customer_city_Valrico,0.07235404069523192,0.07235404069523192,Increases Risk
+order_country_Malasia,0.07220375167294989,0.07220375167294989,Increases Risk
+customer_city_Jackson,0.07189134075101516,0.07189134075101516,Increases Risk
+order_region_Southern Africa,0.07182288063407836,0.07182288063407836,Increases Risk
+customer_city_Sanford,-0.07172906941702016,0.07172906941702016,Decreases Risk
+order_region_South of  USA,0.07172558381034735,0.07172558381034735,Increases Risk
+customer_city_Endicott,0.07170609711709593,0.07170609711709593,Increases Risk
+customer_city_Sheboygan,-0.07134179531127453,0.07134179531127453,Decreases Risk
+customer_city_Clearfield,-0.07127511491703616,0.07127511491703616,Decreases Risk
+unique_products,0.07123228021948957,0.07123228021948957,Increases Risk
+customer_state_MI,0.07114461715391006,0.07114461715391006,Increases Risk
+customer_city_Freeport,0.07105955601880773,0.07105955601880773,Increases Risk
+customer_city_Morganton,-0.07046663889467313,0.07046663889467313,Decreases Risk
+customer_city_La Habra,0.07030264005362029,0.07030264005362029,Increases Risk
+customer_city_Dundalk,-0.0700638941578322,0.0700638941578322,Decreases Risk
+order_country_El Salvador,0.06977138311362716,0.06977138311362716,Increases Risk
+customer_city_Oregon City,-0.06976578652113312,0.06976578652113312,Decreases Risk
+customer_city_Newburgh,0.06931712846751581,0.06931712846751581,Increases Risk
+customer_city_Lombard,-0.06901917013730907,0.06901917013730907,Decreases Risk
+customer_city_Highland Park,0.06876643349351934,0.06876643349351934,Increases Risk
+customer_city_Mentor,0.06841602855387041,0.06841602855387041,Increases Risk
+customer_city_Wheaton,-0.06828606410376317,0.06828606410376317,Decreases Risk
+customer_city_Sumner,0.06819236099965077,0.06819236099965077,Increases Risk
+customer_city_Brownsville,-0.06818092683552887,0.06818092683552887,Decreases Risk
+customer_city_Longmont,0.06804593983304189,0.06804593983304189,Increases Risk
+order_country_Egipto,0.0679337036123803,0.0679337036123803,Increases Risk
+customer_state_WA,0.06719235520684633,0.06719235520684633,Increases Risk
+customer_city_Pharr,-0.06718110378918558,0.06718110378918558,Decreases Risk
+customer_city_Fort Lauderdale,-0.06679425459529224,0.06679425459529224,Decreases Risk
+customer_city_Nashville,-0.06673127892935427,0.06673127892935427,Decreases Risk
+customer_city_La Crosse,0.06644939758289642,0.06644939758289642,Increases Risk
+customer_city_Bristol,-0.06582924442367642,0.06582924442367642,Decreases Risk
+order_country_Ecuador,0.06530377583910803,0.06530377583910803,Increases Risk
+customer_city_Pittsfield,0.0650303478892342,0.0650303478892342,Increases Risk
+type_DEBIT,0.0647827930921738,0.0647827930921738,Increases Risk
+customer_city_Hempstead,0.06472766154249156,0.06472766154249156,Increases Risk
+customer_city_Provo,0.06467467298448899,0.06467467298448899,Increases Risk
+customer_city_Clementon,0.06436006753053786,0.06436006753053786,Increases Risk
+customer_city_Cleveland,-0.0637089845848302,0.0637089845848302,Decreases Risk
+customer_city_Bowling Green,0.06295873288879611,0.06295873288879611,Increases Risk
+customer_city_Katy,-0.062364469238617146,0.062364469238617146,Decreases Risk
+order_country_Macedonia,-0.062095159793401994,0.062095159793401994,Decreases Risk
+customer_state_VA,-0.06192494299050859,0.06192494299050859,Decreases Risk
+market_Europe,0.061847208578348814,0.061847208578348814,Increases Risk
+customer_city_Panorama City,-0.06183516453874292,0.06183516453874292,Decreases Risk
+order_region_Eastern Asia,-0.06176244930434603,0.06176244930434603,Decreases Risk
+order_country_Australia,0.06157416081249682,0.06157416081249682,Increases Risk
+customer_city_Silver Spring,0.06135929993946805,0.06135929993946805,Increases Risk
+customer_city_Saginaw,-0.061239185945493727,0.061239185945493727,Decreases Risk
+customer_city_Bellingham,-0.061176513570116525,0.061176513570116525,Decreases Risk
+customer_city_Elgin,0.0610797833343679,0.0610797833343679,Increases Risk
+customer_state_MO,-0.06103452301069364,0.06103452301069364,Decreases Risk
+customer_city_Howell,0.06093122275925303,0.06093122275925303,Increases Risk
+customer_city_Huntington Park,0.060522815245754605,0.060522815245754605,Increases Risk
+customer_city_Portland,-0.060380483686669456,0.060380483686669456,Decreases Risk
+customer_city_Grove City,-0.06024408914752319,0.06024408914752319,Decreases Risk
+order_country_Afganistán,-0.06019400707926097,0.06019400707926097,Decreases Risk
+order_month,0.06000667110079295,0.06000667110079295,Increases Risk
+customer_city_Peabody,0.060000642149153904,0.060000642149153904,Increases Risk
+order_country_Mauritania,-0.0598112768317372,0.0598112768317372,Decreases Risk
+order_country_Nepal,0.05954136950967248,0.05954136950967248,Increases Risk
+customer_city_Washington,0.059541324281400014,0.059541324281400014,Increases Risk
+customer_city_Hendersonville,0.0594598582372958,0.0594598582372958,Increases Risk
+customer_city_Brentwood,-0.0593356379512348,0.0593356379512348,Decreases Risk
+customer_city_Vega Baja,-0.05924461455697839,0.05924461455697839,Decreases Risk
+order_country_Botsuana,-0.059067759915568535,0.059067759915568535,Decreases Risk
+customer_city_Pompano Beach,-0.05857340114125342,0.05857340114125342,Decreases Risk
+customer_city_Caguas,0.05848368160711475,0.05848368160711475,Increases Risk
+customer_city_Roswell,0.05846917479689955,0.05846917479689955,Increases Risk
+customer_city_Cary,-0.05840985284437176,0.05840985284437176,Decreases Risk
+order_country_Irlanda,0.05818637103830447,0.05818637103830447,Increases Risk
+order_country_Suiza,0.058098668538325064,0.058098668538325064,Increases Risk
+order_country_Omán,-0.057795134065209794,0.057795134065209794,Decreases Risk
+type_PAYMENT,0.05751485881336643,0.05751485881336643,Increases Risk
+customer_city_College Station,-0.05649086512977745,0.05649086512977745,Decreases Risk
+order_country_México,0.05634539850897281,0.05634539850897281,Increases Risk
+customer_city_Palmdale,-0.056010288063102376,0.056010288063102376,Decreases Risk
+order_country_Guinea-Bissau,0.05574208520721747,0.05574208520721747,Increases Risk
+order_country_Paraguay,-0.05566443517199563,0.05566443517199563,Decreases Risk
+customer_state_MA,0.055611620894963305,0.055611620894963305,Increases Risk
+customer_city_Dayton,0.05532618964830917,0.05532618964830917,Increases Risk
+customer_city_Palatine,0.05526656633306978,0.05526656633306978,Increases Risk
+customer_city_Weslaco,0.05516981566358004,0.05516981566358004,Increases Risk
+order_country_Sáhara Occidental,0.05500833140907198,0.05500833140907198,Increases Risk
+customer_city_El Monte,-0.05474048414120555,0.05474048414120555,Decreases Risk
+customer_city_Wyandotte,0.05436765435498681,0.05436765435498681,Increases Risk
+customer_city_Asheboro,-0.054018183684898566,0.054018183684898566,Decreases Risk
+customer_segment_Home Office,0.053923585959328196,0.053923585959328196,Increases Risk
+type_TRANSFER,0.053898405365371674,0.053898405365371674,Increases Risk
+customer_city_Montebello,0.05384468428647998,0.05384468428647998,Increases Risk
+customer_state_SC,0.0534377208925097,0.0534377208925097,Increases Risk
+order_country_Kazajistán,-0.05309420151617954,0.05309420151617954,Decreases Risk
+market_Pacific Asia,0.052863653854909966,0.052863653854909966,Increases Risk
+customer_city_Tucson,0.05249451249599222,0.05249451249599222,Increases Risk
+order_country_Haití,0.05224208677294939,0.05224208677294939,Increases Risk
+customer_city_Las Vegas,0.05216600496029379,0.05216600496029379,Increases Risk
+customer_city_Santee,-0.05215635106156151,0.05215635106156151,Decreases Risk
+customer_state_IA,0.05203065411804177,0.05203065411804177,Increases Risk
+customer_city_Dubuque,0.05203065411804177,0.05203065411804177,Increases Risk
+customer_city_Crown Point,-0.051776091932256595,0.051776091932256595,Decreases Risk
+customer_city_Mechanicsburg,0.051725125225367576,0.051725125225367576,Increases Risk
+customer_city_Rock Hill,0.051517697374314456,0.051517697374314456,Increases Risk
+customer_city_Modesto,0.0514733620195458,0.0514733620195458,Increases Risk
+customer_city_San Jose,-0.050989627857533006,0.050989627857533006,Decreases Risk
+order_country_Irán,0.050907531918264776,0.050907531918264776,Increases Risk
+customer_city_Madison,-0.05046724465045154,0.05046724465045154,Decreases Risk
+customer_city_Richmond,0.05033615637441158,0.05033615637441158,Increases Risk
+customer_state_FL,0.050121524097313165,0.050121524097313165,Increases Risk
+order_country_Emiratos Árabes Unidos,0.05005278471396329,0.05005278471396329,Increases Risk
+order_country_Eritrea,0.04988664756001004,0.04988664756001004,Increases Risk
+customer_city_West Lafayette,0.04969243329189445,0.04969243329189445,Increases Risk
+order_region_South America,0.0495729682822637,0.0495729682822637,Increases Risk
+customer_city_Phoenix,-0.04954601237581431,0.04954601237581431,Decreases Risk
+customer_city_Brooklyn,-0.04947184526765357,0.04947184526765357,Decreases Risk
+customer_city_Staten Island,-0.04935251337698262,0.04935251337698262,Decreases Risk
+customer_city_Smyrna,0.04931606529074147,0.04931606529074147,Increases Risk
+order_country_Estados Unidos,0.049185397011864196,0.049185397011864196,Increases Risk
+customer_city_East Lansing,-0.049118396871006706,0.049118396871006706,Decreases Risk
+customer_city_Yuma,-0.049041756201906185,0.049041756201906185,Decreases Risk
+customer_city_Brighton,0.048976963471865434,0.048976963471865434,Increases Risk
+customer_city_Toa Alta,-0.048533715839454226,0.048533715839454226,Decreases Risk
+customer_city_Miami,0.04819912274403177,0.04819912274403177,Increases Risk
+customer_city_Annandale,0.04811705412406748,0.04811705412406748,Increases Risk
+customer_city_Ypsilanti,-0.047800024473986936,0.047800024473986936,Decreases Risk
+customer_city_Rochester,-0.0474633333390603,0.0474633333390603,Decreases Risk
+customer_city_Bloomfield,-0.04745483357765593,0.04745483357765593,Decreases Risk
+customer_city_East Brunswick,-0.047411613224479406,0.047411613224479406,Decreases Risk
+customer_city_Potomac,0.04730608867329585,0.04730608867329585,Increases Risk
+customer_city_Tampa,0.04682298989342082,0.04682298989342082,Increases Risk
+customer_city_Metairie,0.04681669633076137,0.04681669633076137,Increases Risk
+customer_state_OK,-0.04671559291504785,0.04671559291504785,Decreases Risk
+customer_city_Milwaukee,0.046518359408625934,0.046518359408625934,Increases Risk
+customer_city_Corona,-0.04575497089613679,0.04575497089613679,Decreases Risk
+order_country_Zimbabue,-0.0457160828092328,0.0457160828092328,Decreases Risk
+order_country_Costa Rica,-0.04568323793151751,0.04568323793151751,Decreases Risk
+customer_city_San Pedro,0.04566933643530768,0.04566933643530768,Increases Risk
+order_region_Northern Europe,0.045658504585686946,0.045658504585686946,Increases Risk
+customer_city_Martinsburg,-0.04559623478755124,0.04559623478755124,Decreases Risk
+customer_city_Taylor,-0.04537164796718042,0.04537164796718042,Decreases Risk
+customer_city_Saint Charles,0.04535756491312627,0.04535756491312627,Increases Risk
+customer_city_Guayama,0.04488473624098828,0.04488473624098828,Increases Risk
+order_country_Vietnam,-0.04484204946687838,0.04484204946687838,Decreases Risk
+order_country_Mongolia,-0.044614782490923266,0.044614782490923266,Decreases Risk
+customer_city_Juana Diaz,0.0445713951750379,0.0445713951750379,Increases Risk
+order_country_Laos,0.04454215711550496,0.04454215711550496,Increases Risk
+order_country_Bután,0.04411196549992984,0.04411196549992984,Increases Risk
+customer_city_Englewood,-0.04384517888033965,0.04384517888033965,Decreases Risk
+customer_city_Joliet,-0.043703486944048596,0.043703486944048596,Decreases Risk
+customer_city_Lawton,0.043257537235660344,0.043257537235660344,Increases Risk
+customer_city_Bronx,0.04315100371063681,0.04315100371063681,Increases Risk
+customer_city_Granite City,0.04281909018307581,0.04281909018307581,Increases Risk
+customer_city_Doylestown,-0.04253195912884695,0.04253195912884695,Decreases Risk
+order_country_Austria,0.04252841181527251,0.04252841181527251,Increases Risk
+order_country_Lituania,-0.042185777770054826,0.042185777770054826,Decreases Risk
+customer_city_Tonawanda,-0.04214145986987662,0.04214145986987662,Decreases Risk
+customer_city_Springfield,-0.04207225925624577,0.04207225925624577,Decreases Risk
+customer_city_Cypress,0.04195708680525618,0.04195708680525618,Increases Risk
+order_country_Nueva Zelanda,-0.04190143286005129,0.04190143286005129,Decreases Risk
+customer_city_Chino Hills,0.041601848798313815,0.041601848798313815,Increases Risk
+customer_city_Carolina,-0.04152752035244061,0.04152752035244061,Decreases Risk
+order_country_Grecia,-0.041469949721057595,0.041469949721057595,Decreases Risk
+order_country_Gabón,0.04127148006034072,0.04127148006034072,Increases Risk
+customer_city_Mesa,-0.04118350730328035,0.04118350730328035,Decreases Risk
+customer_city_Waipahu,-0.040957858688829514,0.040957858688829514,Decreases Risk
+order_country_Surinam,-0.04000110869163475,0.04000110869163475,Decreases Risk
+customer_city_Huntington Beach,-0.03993520190046601,0.03993520190046601,Decreases Risk
+customer_city_Everett,0.03985965774630622,0.03985965774630622,Increases Risk
+customer_city_Webster,-0.03960368698693598,0.03960368698693598,Decreases Risk
+order_region_Central Africa,0.03931479708402119,0.03931479708402119,Increases Risk
+order_region_Eastern Europe,0.03928403397708561,0.03928403397708561,Increases Risk
+customer_city_Milpitas,-0.03924931643774513,0.03924931643774513,Decreases Risk
+order_country_Sri Lanka,0.03923524330783988,0.03923524330783988,Increases Risk
+customer_city_Las Cruces,0.039069905572761895,0.039069905572761895,Increases Risk
+order_country_Sierra Leona,-0.0388578086984931,0.0388578086984931,Decreases Risk
+customer_city_Livermore,-0.03876712544872802,0.03876712544872802,Decreases Risk
+order_country_Serbia,-0.03864995167698547,0.03864995167698547,Decreases Risk
+customer_city_Palo Alto,0.038546027647657896,0.038546027647657896,Increases Risk
+order_country_Chad,-0.038507260880357747,0.038507260880357747,Decreases Risk
+customer_state_KS,-0.03844043958288177,0.03844043958288177,Decreases Risk
+customer_city_Stockbridge,-0.038371064513890454,0.038371064513890454,Decreases Risk
+market_USCA,-0.03836428638013186,0.03836428638013186,Decreases Risk
+order_total_value,-0.03818504397863568,0.03818504397863568,Decreases Risk
+customer_city_Reseda,0.037285668046022215,0.037285668046022215,Increases Risk
+order_country_Somalia,-0.037281672619264634,0.037281672619264634,Decreases Risk
+customer_city_Goose Creek,-0.03721641761968083,0.03721641761968083,Decreases Risk
+customer_city_Porterville,0.03719702885286017,0.03719702885286017,Increases Risk
+customer_city_Columbia,-0.03711421005736318,0.03711421005736318,Decreases Risk
+order_country_Kuwait,-0.03710723610753895,0.03710723610753895,Decreases Risk
+customer_city_Austin,0.03661314835214766,0.03661314835214766,Increases Risk
+order_region_West Asia,0.03654853941752477,0.03654853941752477,Increases Risk
+total_quantity,0.03622194809034642,0.03622194809034642,Increases Risk
+customer_city_Grand Prairie,0.03615891127742437,0.03615891127742437,Increases Risk
+customer_city_Woodside,-0.036098743650411685,0.036098743650411685,Decreases Risk
+order_country_Burundi,-0.03607177710815161,0.03607177710815161,Decreases Risk
+order_country_Papúa Nueva Guinea,-0.03598529021199528,0.03598529021199528,Decreases Risk
+order_region_US Center,-0.03590598084543145,0.03590598084543145,Decreases Risk
+order_country_Francia,-0.03540244742965574,0.03540244742965574,Decreases Risk
+order_country_Cuba,-0.03526631918031523,0.03526631918031523,Decreases Risk
+customer_city_Fremont,-0.03526228726993717,0.03526228726993717,Decreases Risk
+customer_city_Zanesville,0.03460831960450345,0.03460831960450345,Increases Risk
+average_item_price,0.03453931817222271,0.03453931817222271,Increases Risk
+customer_city_Bolingbrook,-0.03438489365223047,0.03438489365223047,Decreases Risk
+customer_city_Glen Burnie,0.03419986204982457,0.03419986204982457,Increases Risk
+gross_order_value,-0.03418269373465817,0.03418269373465817,Decreases Risk
+customer_city_Daly City,0.03417895447532469,0.03417895447532469,Increases Risk
+order_country_Bolivia,0.03405221800211649,0.03405221800211649,Increases Risk
+customer_state_CT,0.033894506705591014,0.033894506705591014,Increases Risk
+customer_city_Wilmington,0.033687812335897835,0.033687812335897835,Increases Risk
+order_country_Argelia,0.033650595515526426,0.033650595515526426,Increases Risk
+customer_city_Milford,0.03357339425579447,0.03357339425579447,Increases Risk
+order_country_Brasil,-0.03350928874677326,0.03350928874677326,Decreases Risk
+customer_city_Compton,-0.03298379284724051,0.03298379284724051,Decreases Risk
+customer_city_Chillicothe,-0.03297850767186313,0.03297850767186313,Decreases Risk
+customer_city_Hampton,-0.03277540315251056,0.03277540315251056,Decreases Risk
+customer_city_Carol Stream,-0.03271160310781954,0.03271160310781954,Decreases Risk
+customer_city_Simi Valley,-0.032422815367369615,0.032422815367369615,Decreases Risk
+customer_city_Rancho Cordova,0.03220338159063816,0.03220338159063816,Increases Risk
+order_country_Líbano,-0.032118501850484246,0.032118501850484246,Decreases Risk
+customer_state_OH,0.03210054919443246,0.03210054919443246,Increases Risk
+customer_city_Sugar Land,0.030839285174363677,0.030839285174363677,Increases Risk
+items_in_order,-0.03052676936300234,0.03052676936300234,Decreases Risk
+customer_city_Canton,0.030496013380090607,0.030496013380090607,Increases Risk
+customer_city_Broomfield,-0.030258984888225794,0.030258984888225794,Decreases Risk
+customer_city_Mission,0.030189386278098047,0.030189386278098047,Increases Risk
+customer_city_Colton,0.03016465278190211,0.03016465278190211,Increases Risk
+customer_city_Tracy,0.030056591449923814,0.030056591449923814,Increases Risk
+customer_city_Davis,-0.029724440164269682,0.029724440164269682,Decreases Risk
+order_country_Baréin,-0.0296610822979739,0.0296610822979739,Decreases Risk
+customer_city_Malden,0.02965751104061701,0.02965751104061701,Increases Risk
+customer_city_Lilburn,-0.029648522069127176,0.029648522069127176,Decreases Risk
+customer_city_Indio,0.029362117724353418,0.029362117724353418,Increases Risk
+order_country_Guatemala,-0.029254222866130063,0.029254222866130063,Decreases Risk
+customer_city_Bend,-0.02921187811686588,0.02921187811686588,Decreases Risk
+customer_city_Yauco,0.028981771914014402,0.028981771914014402,Increases Risk
+order_region_East of USA,0.028703026058106457,0.028703026058106457,Increases Risk
+customer_city_Allentown,-0.028607047545159248,0.028607047545159248,Decreases Risk
+customer_city_Powder Springs,-0.02854055429154546,0.02854055429154546,Decreases Risk
+customer_city_Annapolis,-0.02852695859193065,0.02852695859193065,Decreases Risk
+customer_city_Rio Grande,0.02842491235236678,0.02842491235236678,Increases Risk
+customer_city_Pomona,0.028275677890545144,0.028275677890545144,Increases Risk
+longitude,-0.02765005702250526,0.02765005702250526,Decreases Risk
+customer_city_Chino,0.027171337600102076,0.027171337600102076,Increases Risk
+order_country_Guinea Ecuatorial,0.02646094840912389,0.02646094840912389,Increases Risk
+order_country_Luxemburgo,0.026343543889612932,0.026343543889612932,Increases Risk
+customer_city_Ithaca,0.02593970821331378,0.02593970821331378,Increases Risk
+customer_city_North Hollywood,-0.02589047226708052,0.02589047226708052,Decreases Risk
+market_LATAM,0.025787115305065715,0.025787115305065715,Increases Risk
+is_domestic_destination,0.024672888362726682,0.024672888362726682,Increases Risk
+customer_city_Bell Gardens,0.024553995774971412,0.024553995774971412,Increases Risk
+order_country_Dinamarca,0.024429701073307195,0.024429701073307195,Increases Risk
+customer_city_Henderson,-0.024369718752206216,0.024369718752206216,Decreases Risk
+customer_city_Chicago,-0.024075033829412857,0.024075033829412857,Decreases Risk
+customer_city_Westminster,0.023512932883997494,0.023512932883997494,Increases Risk
+order_country_Turquía,0.023378575884638486,0.023378575884638486,Increases Risk
+customer_city_Forest Hills,0.02336676975970162,0.02336676975970162,Increases Risk
+customer_city_Humacao,-0.0233270668340492,0.0233270668340492,Decreases Risk
+type_CASH,0.023195687952081427,0.023195687952081427,Increases Risk
+order_country_Arabia Saudí,-0.023181081809272086,0.023181081809272086,Decreases Risk
+order_country_Lesoto,0.02255011628096325,0.02255011628096325,Increases Risk
+customer_state_NC,0.022496357409752334,0.022496357409752334,Increases Risk
+customer_city_Freehold,-0.022137285787809977,0.022137285787809977,Decreases Risk
+customer_city_West New York,0.021773943759643272,0.021773943759643272,Increases Risk
+customer_city_Martinez,-0.02158129674510666,0.02158129674510666,Decreases Risk
+customer_city_Harvey,-0.02135431343459623,0.02135431343459623,Decreases Risk
+customer_city_Plymouth,-0.021289266042257518,0.021289266042257518,Decreases Risk
+order_country_Nigeria,-0.021240663152651246,0.021240663152651246,Decreases Risk
+customer_city_North Bergen,-0.02117092157926115,0.02117092157926115,Decreases Risk
+order_country_Uzbekistán,0.020966175346574467,0.020966175346574467,Increases Risk
+customer_city_Detroit,-0.020682585142995716,0.020682585142995716,Decreases Risk
+customer_city_Fresno,0.020339073162030787,0.020339073162030787,Increases Risk
+customer_city_Roseburg,0.020274367800836045,0.020274367800836045,Increases Risk
+customer_state_AL,-0.020223431706778927,0.020223431706778927,Decreases Risk
+customer_city_Birmingham,-0.020223431706778927,0.020223431706778927,Decreases Risk
+customer_city_Vista,-0.020156308158296384,0.020156308158296384,Decreases Risk
+customer_state_CA,-0.01985027950225588,0.01985027950225588,Decreases Risk
+customer_city_Rowland Heights,0.019502301483845425,0.019502301483845425,Increases Risk
+customer_city_Medford,-0.019318504122882118,0.019318504122882118,Decreases Risk
+order_country_República de Gambia,0.01926695194078663,0.01926695194078663,Increases Risk
+order_dayofweek,-0.01918275481132357,0.01918275481132357,Decreases Risk
+customer_city_Rosemead,-0.01909720944679,0.01909720944679,Decreases Risk
+latitude,0.01908320043409653,0.01908320043409653,Increases Risk
+customer_city_Eagle Pass,0.018870874521088304,0.018870874521088304,Increases Risk
+customer_city_Irving,-0.018850450414037455,0.018850450414037455,Decreases Risk
+customer_city_Loveland,0.01872857815408326,0.01872857815408326,Increases Risk
+order_country_Marruecos,-0.018488297437822866,0.018488297437822866,Decreases Risk
+customer_state_WI,-0.01832601732254708,0.01832601732254708,Decreases Risk
+customer_city_Citrus Heights,0.01816384573956298,0.01816384573956298,Increases Risk
+order_country_Georgia,0.018145804937800866,0.018145804937800866,Increases Risk
+customer_city_Mcallen,0.0179178706492407,0.0179178706492407,Increases Risk
+unique_departments,-0.017906063194675092,0.017906063194675092,Decreases Risk
+customer_city_Douglasville,0.01755708732601843,0.01755708732601843,Increases Risk
+is_weekend,0.017368201243361678,0.017368201243361678,Increases Risk
+customer_city_Visalia,-0.01677375344864298,0.01677375344864298,Decreases Risk
+order_country_Guadalupe,0.01661606347197717,0.01661606347197717,Increases Risk
+order_country_Sudán del Sur,0.016469545027060935,0.016469545027060935,Increases Risk
+customer_city_Albany,-0.016381098968830877,0.016381098968830877,Decreases Risk
+order_region_Oceania,-0.016312562259549402,0.016312562259549402,Decreases Risk
+order_region_North Africa,-0.016221405169994686,0.016221405169994686,Decreases Risk
+order_region_South Asia,0.016043740329326487,0.016043740329326487,Increases Risk
+customer_state_AZ,-0.016024960159496192,0.016024960159496192,Decreases Risk
+customer_city_Rialto,-0.01594107697973373,0.01594107697973373,Decreases Risk
+customer_city_Gwynn Oak,0.015834936453363254,0.015834936453363254,Increases Risk
+order_country_India,-0.015726826625120944,0.015726826625120944,Decreases Risk
+order_region_West of USA,-0.015337232011157864,0.015337232011157864,Decreases Risk
+days_for_shipment_scheduled,0.015242542865185102,0.015242542865185102,Increases Risk
+order_country_Burkina Faso,-0.015163585699124871,0.015163585699124871,Decreases Risk
+customer_city_York,0.014945784403834591,0.014945784403834591,Increases Risk
+customer_city_San Marcos,0.014810757600907713,0.014810757600907713,Increases Risk
+order_country_Pakistán,-0.014350857952177967,0.014350857952177967,Decreases Risk
+order_region_Central America,-0.014196056193512482,0.014196056193512482,Decreases Risk
+customer_city_Philadelphia,0.014057796899091075,0.014057796899091075,Increases Risk
+order_country_Alemania,0.013820407274872255,0.013820407274872255,Increases Risk
+order_country_Montenegro,-0.013488068140791681,0.013488068140791681,Decreases Risk
+customer_city_Germantown,-0.013459893367559045,0.013459893367559045,Decreases Risk
+customer_city_Reynoldsburg,0.013369727419393138,0.013369727419393138,Increases Risk
+customer_city_Spring,-0.01279812959070371,0.01279812959070371,Decreases Risk
+customer_state_KY,-0.01277064386164088,0.01277064386164088,Decreases Risk
+customer_city_Lutz,-0.012705143923182862,0.012705143923182862,Decreases Risk
+effective_discount_ratio,0.012514077002590662,0.012514077002590662,Increases Risk
+customer_city_Chapel Hill,0.012346694993886792,0.012346694993886792,Increases Risk
+order_country_Bulgaria,0.012262461776621943,0.012262461776621943,Increases Risk
+customer_city_Piscataway,-0.012247353073917373,0.012247353073917373,Decreases Risk
+customer_state_NV,0.012138361634886031,0.012138361634886031,Increases Risk
+customer_city_Bismarck,0.012061414786935593,0.012061414786935593,Increases Risk
+customer_city_San Juan,0.012039716338861977,0.012039716338861977,Increases Risk
+customer_city_Van Nuys,-0.01187103525440059,0.01187103525440059,Decreases Risk
+customer_city_Norwalk,0.011626503116733501,0.011626503116733501,Increases Risk
+customer_city_Arlington,0.011351707721178739,0.011351707721178739,Increases Risk
+order_country_Filipinas,-0.011279036983286831,0.011279036983286831,Decreases Risk
+order_country_Belice,0.011082209886102326,0.011082209886102326,Increases Risk
+order_country_Bielorrusia,0.010958763945029051,0.010958763945029051,Increases Risk
+customer_city_Rego Park,-0.01045979819637501,0.01045979819637501,Decreases Risk
+order_country_Ucrania,-0.010199994156891695,0.010199994156891695,Decreases Risk
+customer_city_Oakland,0.010179579715471763,0.010179579715471763,Increases Risk
+customer_city_Cincinnati,-0.010144373659626463,0.010144373659626463,Decreases Risk
+order_country_República del Congo,0.010113096734754108,0.010113096734754108,Increases Risk
+customer_city_Upland,0.010072359652784003,0.010072359652784003,Increases Risk
+customer_city_Sylmar,-0.009933870662435089,0.009933870662435089,Decreases Risk
+customer_city_Fort Worth,0.009816845899425811,0.009816845899425811,Increases Risk
+customer_city_Hollister,0.009699907007283829,0.009699907007283829,Increases Risk
+customer_city_Goleta,-0.00966309574441998,0.00966309574441998,Decreases Risk
+order_region_Caribbean,-0.009589796783684566,0.009589796783684566,Decreases Risk
+customer_city_Danbury,-0.009391164135734046,0.009391164135734046,Decreases Risk
+customer_city_Mayaguez,0.009363588175573449,0.009363588175573449,Increases Risk
+customer_city_Dallas,-0.008954275738119077,0.008954275738119077,Decreases Risk
+order_country_Guinea,-0.00877743785579622,0.00877743785579622,Decreases Risk
+customer_city_Stone Mountain,-0.008634169327856656,0.008634169327856656,Decreases Risk
+customer_city_West Haven,0.008550829178697308,0.008550829178697308,Increases Risk
+order_country_Barbados,-0.008348288613950674,0.008348288613950674,Decreases Risk
+customer_city_Norcross,-0.00834330879878683,0.00834330879878683,Decreases Risk
+customer_city_Eugene,-0.00813137654684369,0.00813137654684369,Decreases Risk
+customer_city_Bakersfield,0.007967877780513371,0.007967877780513371,Increases Risk
+average_quantity_per_item,-0.007719725112770078,0.007719725112770078,Decreases Risk
+order_country_Tailandia,-0.007502480830022987,0.007502480830022987,Decreases Risk
+customer_city_Poway,0.007303765306078622,0.007303765306078622,Increases Risk
+customer_city_Toa Baja,0.00724965738774757,0.00724965738774757,Increases Risk
+order_country_Tanzania,-0.007090064472420572,0.007090064472420572,Decreases Risk
+customer_city_Lake Forest,0.00694675443541882,0.00694675443541882,Increases Risk
+customer_city_Fond Du Lac,-0.006704924302286199,0.006704924302286199,Decreases Risk
+customer_city_Watsonville,-0.006629507475845893,0.006629507475845893,Decreases Risk
+customer_city_Kenner,0.006587938322935317,0.006587938322935317,Increases Risk
+unique_categories,-0.006280900188705018,0.006280900188705018,Decreases Risk
+customer_city_Alhambra,0.006059408999621599,0.006059408999621599,Increases Risk
+order_hour,-0.0057649224053857775,0.0057649224053857775,Decreases Risk
+customer_state_NY,0.005730491948780123,0.005730491948780123,Increases Risk
+order_country_Liberia,0.005663269662977125,0.005663269662977125,Increases Risk
+average_discount_rate,-0.005440190041248557,0.005440190041248557,Decreases Risk
+customer_city_Tempe,0.005320279454558438,0.005320279454558438,Increases Risk
+order_country_Moldavia,0.0051317948258415335,0.0051317948258415335,Increases Risk
+customer_city_Duluth,0.005083664883392534,0.005083664883392534,Increases Risk
+customer_city_Los Angeles,-0.004853638638440172,0.004853638638440172,Decreases Risk
+customer_city_Indianapolis,0.004680112933073541,0.004680112933073541,Increases Risk
+customer_city_Laguna Hills,0.004678339034349422,0.004678339034349422,Increases Risk
+customer_city_Cayey,0.0045578652751395434,0.0045578652751395434,Increases Risk
+order_country_Libia,0.004381662467511198,0.004381662467511198,Increases Risk
+customer_city_Enfield,0.00355941891072291,0.00355941891072291,Increases Risk
+customer_city_Hesperia,-0.003450226074847612,0.003450226074847612,Decreases Risk
+customer_city_Oviedo,0.003309157467160724,0.003309157467160724,Increases Risk
+customer_city_Oceanside,0.0032949566251529692,0.0032949566251529692,Increases Risk
+customer_city_Napa,-0.003267655593350983,0.003267655593350983,Decreases Risk
+customer_city_Beloit,-0.0027798100500572944,0.0027798100500572944,Decreases Risk
+customer_city_Hyattsville,0.0027783542865108847,0.0027783542865108847,Increases Risk
+total_discount,0.0027111260992564905,0.0027111260992564905,Increases Risk
+customer_city_Hickory,0.002608813323383732,0.002608813323383732,Increases Risk
+customer_city_Highland,0.00246961925754033,0.00246961925754033,Increases Risk
+order_country_Italia,0.0022953601760761534,0.0022953601760761534,Increases Risk
+customer_city_Conway,-0.002106097792244142,0.002106097792244142,Decreases Risk
+customer_city_Lynwood,-0.002001443062414175,0.002001443062414175,Decreases Risk
+customer_city_Albuquerque,0.0017296932931140834,0.0017296932931140834,Increases Risk
+customer_city_Gardena,0.0015260942733824488,0.0015260942733824488,Increases Risk
+order_country_Guyana,0.0014924809034912712,0.0014924809034912712,Increases Risk
+order_region_Central Asia,0.001325667074111742,0.001325667074111742,Increases Risk
+customer_city_Vallejo,-0.0012116179373749827,0.0012116179373749827,Decreases Risk
+order_country_Chipre,0.001121107493836052,0.001121107493836052,Increases Risk
+order_country_Eslovenia,0.0009708570593520162,0.0009708570593520162,Increases Risk
+order_country_Armenia,0.0007380821444149202,0.0007380821444149202,Increases Risk
+order_day,-0.000719474754912236,0.000719474754912236,Decreases Risk
+order_country_Japón,-0.000558083023443299,0.000558083023443299,Decreases Risk
+order_country_Guayana Francesa,0.0004973770020580651,0.0004973770020580651,Increases Risk
+is_multi_item_order,0.0004042728892376511,0.0004042728892376511,Increases Risk
+is_same_state,0.0,0.0,Increases Risk

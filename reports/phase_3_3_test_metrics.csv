@@ -1,0 +1,4 @@
+model_name,threshold,roc_auc,pr_auc,accuracy,precision,recall,f1,balanced_accuracy,brier_score,false_positive_rate,false_negative_rate,latency_ms_per_1k
+CatBoost Champion (T=0.50),0.5,0.779,0.8605,0.7264,0.8984,0.5915,0.7134,0.7504,0.1735,0.0907,0.4085,4.4
+CatBoost Champion (T=0.42),0.42,0.779,0.8605,0.7122,0.8206,0.64,0.7191,0.7251,0.1735,0.1899,0.36,4.4
+Logistic Regression Baseline (T=0.50),0.5,0.7596,0.8454,0.7127,0.8623,0.596,0.7049,0.7335,0.1867,0.1291,0.404,7.59

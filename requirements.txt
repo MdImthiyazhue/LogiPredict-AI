@@ -1,0 +1,14 @@
+# Full development environment: API, training pipeline and tests.
+-r backend/requirements.txt
+
+# Training and reports
+lightgbm~=4.7
+xgboost~=3.2
+optuna~=5.1
+shap~=0.51
+matplotlib~=3.11
+seaborn~=0.13
+
+# Tests
+pytest>=8.4
+pytest-cov>=6.0

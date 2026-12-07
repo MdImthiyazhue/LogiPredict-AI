@@ -1,0 +1,263 @@
+{
+  "model_name": "baseline_logistic_regression",
+  "phase": "3.1",
+  "created_at": "2026-11-05T14:43:50.682115+00:00",
+  "algorithm": "LogisticRegression",
+  "hyperparameters": {
+    "C": 0.1,
+    "class_weight": null,
+    "penalty": "l2",
+    "solver": "lbfgs",
+    "max_iter": 1000,
+    "random_state": 42
+  },
+  "feature_summary": {
+    "total_predictors": 35,
+    "numerical_features_count": 25,
+    "categorical_features_count": 10,
+    "numerical_features": [
+      "items_in_order",
+      "total_quantity",
+      "order_total_value",
+      "gross_order_value",
+      "total_discount",
+      "average_item_price",
+      "average_discount_rate",
+      "unique_categories",
+      "unique_departments",
+      "unique_products",
+      "days_for_shipment_scheduled",
+      "latitude",
+      "longitude",
+      "order_month",
+      "order_quarter",
+      "order_day",
+      "order_dayofweek",
+      "order_hour",
+      "is_weekend",
+      "is_expedited_shipping",
+      "is_multi_item_order",
+      "average_quantity_per_item",
+      "effective_discount_ratio",
+      "is_domestic_destination",
+      "is_same_state"
+    ],
+    "categorical_features": [
+      "shipping_mode",
+      "customer_segment",
+      "customer_country",
+      "customer_state",
+      "customer_city",
+      "market",
+      "order_region",
+      "order_country",
+      "type",
+      "order_time_of_day"
+    ],
+    "excluded_features": [
+      "order_id",
+      "late_delivery_risk",
+      "order_date",
+      "total_order_profit",
+      "order_year",
+      "order_profit_margin",
+      "order_state",
+      "order_city",
+      "customer_zipcode"
+    ],
+    "one_hot_encoded_features_count": 840
+  },
+  "data_summary": {
+    "train_samples": 39950,
+    "val_samples": 9876,
+    "train_late_rate": 0.5739173967459325,
+    "val_late_rate": 0.5666261644390441,
+    "test_set_status": "UNTOUCHED - strictly held out for final evaluation"
+  },
+  "evaluation_metrics": {
+    "dummy_validation": {
+      "accuracy": 0.5666,
+      "precision": 0.5666,
+      "recall": 1.0,
+      "f1": 0.7234,
+      "balanced_accuracy": 0.5,
+      "specificity": 0.0,
+      "false_positive_rate": 1.0,
+      "false_negative_rate": 0.0,
+      "roc_auc": 0.5,
+      "pr_auc": 0.5666,
+      "threshold": 0.5,
+      "confusion_matrix": {
+        "true_positives": 5596,
+        "true_negatives": 0,
+        "false_positives": 4280,
+        "false_negatives": 0
+      },
+      "class_distribution": {
+        "negative_class_0": 4280,
+        "positive_class_1": 5596,
+        "total": 9876,
+        "prevalence_rate": 0.5666
+      }
+    },
+    "logistic_regression_validation_default_threshold_0_50": {
+      "accuracy": 0.7058,
+      "precision": 0.8606,
+      "recall": 0.5736,
+      "f1": 0.6884,
+      "balanced_accuracy": 0.7261,
+      "specificity": 0.8785,
+      "false_positive_rate": 0.1215,
+      "false_negative_rate": 0.4264,
+      "roc_auc": 0.7432,
+      "pr_auc": 0.8332,
+      "threshold": 0.5,
+      "confusion_matrix": {
+        "true_positives": 3210,
+        "true_negatives": 3760,
+        "false_positives": 520,
+        "false_negatives": 2386
+      },
+      "class_distribution": {
+        "negative_class_0": 4280,
+        "positive_class_1": 5596,
+        "total": 9876,
+        "prevalence_rate": 0.5666
+      }
+    },
+    "logistic_regression_validation_f1_optimal_threshold_0_45": {
+      "accuracy": 0.6845,
+      "precision": 0.7532,
+      "recall": 0.6592,
+      "f1": 0.7031,
+      "balanced_accuracy": 0.6884,
+      "specificity": 0.7175,
+      "false_positive_rate": 0.2825,
+      "false_negative_rate": 0.3408,
+      "roc_auc": 0.7432,
+      "pr_auc": 0.8332,
+      "threshold": 0.45,
+      "confusion_matrix": {
+        "true_positives": 3689,
+        "true_negatives": 3071,
+        "false_positives": 1209,
+        "false_negatives": 1907
+      },
+      "class_distribution": {
+        "negative_class_0": 4280,
+        "positive_class_1": 5596,
+        "total": 9876,
+        "prevalence_rate": 0.5666
+      }
+    },
+    "logistic_regression_training_default_threshold_0_50": {
+      "accuracy": 0.7159,
+      "precision": 0.8778,
+      "recall": 0.5866,
+      "f1": 0.7033,
+      "balanced_accuracy": 0.7383,
+      "specificity": 0.89,
+      "false_positive_rate": 0.11,
+      "false_negative_rate": 0.4134,
+      "roc_auc": 0.771,
+      "pr_auc": 0.8525,
+      "threshold": 0.5,
+      "confusion_matrix": {
+        "true_positives": 13450,
+        "true_negatives": 15150,
+        "false_positives": 1872,
+        "false_negatives": 9478
+      },
+      "class_distribution": {
+        "negative_class_0": 17022,
+        "positive_class_1": 22928,
+        "total": 39950,
+        "prevalence_rate": 0.5739
+      }
+    }
+  },
+  "top_positive_features": [
+    {
+      "feature": "shipping_mode_First Class",
+      "coefficient": 2.8981632568230196
+    },
+    {
+      "feature": "shipping_mode_Second Class",
+      "coefficient": 0.836799372573322
+    },
+    {
+      "feature": "is_expedited_shipping",
+      "coefficient": 0.7711589150502075
+    },
+    {
+      "feature": "customer_city_Victorville",
+      "coefficient": 0.4539085453411402
+    },
+    {
+      "feature": "customer_city_Tustin",
+      "coefficient": 0.42342198295606415
+    },
+    {
+      "feature": "customer_city_Denton",
+      "coefficient": 0.41445478510429484
+    },
+    {
+      "feature": "customer_city_Orlando",
+      "coefficient": 0.3659788887074858
+    },
+    {
+      "feature": "customer_city_Peoria",
+      "coefficient": 0.35565432025446714
+    },
+    {
+      "feature": "customer_city_Bellflower",
+      "coefficient": 0.3377163888338739
+    },
+    {
+      "feature": "customer_city_West Chester",
+      "coefficient": 0.32196137663152574
+    }
+  ],
+  "top_negative_features": [
+    {
+      "feature": "shipping_mode_Same Day",
+      "coefficient": -2.5441213496405166
+    },
+    {
+      "feature": "shipping_mode_Standard Class",
+      "coefficient": -0.9914495345328224
+    },
+    {
+      "feature": "customer_city_Chula Vista",
+      "coefficient": -0.5629647187288942
+    },
+    {
+      "feature": "customer_city_Jamaica",
+      "coefficient": -0.4727929385897801
+    },
+    {
+      "feature": "customer_city_Hamilton",
+      "coefficient": -0.37514469263261246
+    },
+    {
+      "feature": "customer_city_Costa Mesa",
+      "coefficient": -0.36171055579443706
+    },
+    {
+      "feature": "customer_city_El Paso",
+      "coefficient": -0.349599361468546
+    },
+    {
+      "feature": "order_country_Kenia",
+      "coefficient": -0.3427584685016525
+    },
+    {
+      "feature": "customer_city_Tallahassee",
+      "coefficient": -0.3338693951878085
+    },
+    {
+      "feature": "order_country_Finlandia",
+      "coefficient": -0.3320378806867887
+    }
+  ]
+}

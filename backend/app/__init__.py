@@ -1,0 +1,2 @@
+"""LogiPredict AI Backend package."""
+

@@ -1,0 +1,62 @@
+{
+  "total_orders": 62894,
+  "splits": {
+    "train": {
+      "start_date": "2015-01-01 00:00:00",
+      "end_date": "2016-12-31 23:51:00",
+      "order_count": 39950,
+      "share_pct": 63.52,
+      "target_distribution": {
+        "counts": {
+          "1": 22928,
+          "0": 17022
+        },
+        "proportions": {
+          "1": 0.57392,
+          "0": 0.42608
+        },
+        "delay_rate_pct": 57.39
+      }
+    },
+    "validation": {
+      "start_date": "2017-01-01 00:33:00",
+      "end_date": "2017-06-30 23:25:00",
+      "order_count": 9876,
+      "share_pct": 15.7,
+      "target_distribution": {
+        "counts": {
+          "1": 5596,
+          "0": 4280
+        },
+        "proportions": {
+          "1": 0.56663,
+          "0": 0.43337
+        },
+        "delay_rate_pct": 56.66
+      }
+    },
+    "test": {
+      "start_date": "2017-07-01 00:07:00",
+      "end_date": "2018-01-31 23:38:00",
+      "order_count": 13068,
+      "share_pct": 20.78,
+      "target_distribution": {
+        "counts": {
+          "1": 7523,
+          "0": 5545
+        },
+        "proportions": {
+          "1": 0.57568,
+          "0": 0.42432
+        },
+        "delay_rate_pct": 57.57
+      }
+    }
+  },
+  "leakage_verification": {
+    "zero_order_overlap": true,
+    "zero_temporal_overlap": true,
+    "train_val_temporal_gap_days": 0.03,
+    "val_test_temporal_gap_days": 0.03
+  }
+}
