@@ -1,21 +1,10 @@
 import React, { useState } from 'react';
-import {
-  AlertCircle,
-  AlertTriangle,
-  ArrowRight,
-  CheckCircle2,
-  Clock,
-  Download,
-  FileSpreadsheet,
-  Filter,
-  Package,
-  RefreshCw,
-  UploadCloud,
-} from 'lucide-react';
+import { AlertCircle, ArrowRight, Download, RefreshCw, UploadCloud } from 'lucide-react';
 import { ModelLimitationBanner } from '../components/common/ModelLimitationBanner';
 import { RiskBadge } from '../components/common/RiskBadge';
+import { StatCard } from '../components/common/StatCard';
 import { predictBatch } from '../services/api';
-import { BatchPredictionResponse, BatchPredictionRow } from '../types';
+import { BatchPredictionResponse } from '../types';
 
 export const BatchAssessmentPage: React.FC = () => {
   const [file, setFile] = useState<File | null>(null);
@@ -31,7 +20,7 @@ export const BatchAssessmentPage: React.FC = () => {
     }
   };
 
-  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+  const handleDrop = (e: React.DragEvent<HTMLElement>) => {
     e.preventDefault();
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
       setFile(e.dataTransfer.files[0]);
@@ -99,182 +88,124 @@ export const BatchAssessmentPage: React.FC = () => {
     : [];
 
   return (
-    <div className="space-y-6">
-      {/* Contextual Notice */}
+    <div className="space-y-5">
       <ModelLimitationBanner />
 
-      {/* Header Info & Template Download */}
-      <div className="surface-card p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <h2 className="text-base font-semibold text-white tracking-tight flex items-center gap-2">
-            <FileSpreadsheet className="w-5 h-5 text-sky-400" />
-            Batch Manifest Assessment Hub
-          </h2>
-          <p className="text-xs text-slate-400 mt-1 max-w-xl leading-relaxed">
-            Upload CSV shipment rosters to evaluate pre-dispatch delay probabilities across hundreds of orders simultaneously. Validates required pre-fulfillment parameters automatically.
-          </p>
+      <section className="surface-card" aria-labelledby="upload-title">
+        <div className="panel-header">
+          <div>
+            <h2 id="upload-title" className="panel-title">Upload orders</h2>
+            <p className="text-xs text-ink-muted">A CSV with one order per row. Up to 10,000 orders per file.</p>
+          </div>
+          <button type="button" onClick={handleDownloadSample} className="btn btn-secondary shrink-0">
+            <Download className="h-4 w-4 text-ink-faint" />
+            CSV template
+          </button>
         </div>
 
-        <button
-          onClick={handleDownloadSample}
-          className="flex items-center gap-2 rounded-lg bg-white/5 hover:bg-white/10 px-4 py-2.5 text-xs font-medium text-slate-300 border border-white/10 transition-colors shrink-0"
-        >
-          <Download className="w-4 h-4 text-sky-400" />
-          <span>Download Sample CSV Template</span>
-        </button>
-      </div>
-
-      {/* Upload Dropzone */}
-      <div
-        onDragOver={(e) => e.preventDefault()}
-        onDrop={handleDrop}
-        className="surface-card border-dashed border-2 border-white/10 hover:border-sky-500/40 p-8 text-center transition-all"
-      >
-        <div className="w-12 h-12 rounded-full bg-sky-500/10 text-sky-400 flex items-center justify-center mx-auto mb-3">
-          <UploadCloud className="w-6 h-6" />
-        </div>
-        <h3 className="text-sm font-semibold text-white mb-1">
-          {file ? file.name : 'Drag & Drop CSV Manifest Here'}
-        </h3>
-        <p className="text-xs text-slate-400 mb-4">
-          {file
-            ? `${(file.size / 1024).toFixed(1)} KB ready for evaluation`
-            : 'Supports UTF-8 CSV files with order attributes. Maximum 10,000 orders per batch.'}
-        </p>
-
-        <div className="flex items-center justify-center gap-3">
-          <label className="cursor-pointer rounded-lg bg-white/5 hover:bg-white/10 px-4 py-2 text-xs font-medium text-slate-300 border border-white/10 transition-colors">
-            <span>Browse Computer</span>
-            <input type="file" accept=".csv" onChange={handleFileChange} className="hidden" />
+        <div className="p-4">
+          <label
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={handleDrop}
+            className="flex cursor-pointer flex-col items-center justify-center rounded border border-dashed border-line-strong bg-sunken px-6 py-10 text-center transition-colors hover:border-accent"
+          >
+            <UploadCloud className="h-6 w-6 text-ink-faint" aria-hidden="true" />
+            {file ? (
+              <>
+                <span className="mt-2 font-mono text-[13px] font-medium text-ink">{file.name}</span>
+                <span className="mt-0.5 text-xs text-ink-muted">{(file.size / 1024).toFixed(1)} KB · select to replace</span>
+              </>
+            ) : (
+              <>
+                <span className="mt-2 text-[13px] font-medium text-ink">Drop a CSV here, or select a file</span>
+                <span className="mt-0.5 text-xs text-ink-muted">UTF-8, with the columns from the template</span>
+              </>
+            )}
+            <input type="file" accept=".csv" onChange={handleFileChange} className="sr-only" />
           </label>
-
-          {file && (
-            <button
-              onClick={handleEvaluateBatch}
-              disabled={loading}
-              className="rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold px-5 py-2 text-xs transition-colors shadow-sm disabled:opacity-50 flex items-center gap-2"
-            >
-              {loading ? (
-                <>
-                  <RefreshCw className="w-4 h-4 animate-spin" />
-                  <span>Evaluating Manifest...</span>
-                </>
-              ) : (
-                <>
-                  <span>Evaluate Manifest</span>
-                  <ArrowRight className="w-4 h-4" />
-                </>
-              )}
-            </button>
-          )}
         </div>
-      </div>
+
+        <div className="flex items-center justify-end gap-2 border-t border-line bg-sunken px-4 py-3">
+          <button type="button" onClick={handleEvaluateBatch} disabled={!file || loading} className="btn btn-primary">
+            {loading ? <RefreshCw className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
+            {loading ? 'Scoring…' : 'Score all orders'}
+          </button>
+        </div>
+      </section>
 
       {error && (
-        <div className="p-4 rounded-lg bg-rose-500/10 border border-rose-500/20 text-xs text-rose-300 flex items-start gap-2.5">
-          <AlertCircle className="w-4 h-4 shrink-0 text-rose-400 mt-0.5" />
+        <div role="alert" className="flex items-start gap-2.5 rounded-md border border-risk-critical/40 bg-risk-critical/5 p-3 text-xs">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-risk-critical" />
           <div>
-            <strong className="block font-semibold">Batch Evaluation Error</strong>
-            <span>{error}</span>
+            <p className="font-medium text-ink">The file could not be scored</p>
+            <p className="mt-0.5 text-ink-muted">{error}</p>
           </div>
         </div>
       )}
 
-      {/* Results View */}
       {result && (
-        <div className="space-y-4">
-          {/* Summary KPIs */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div className="surface-card p-4">
-              <span className="text-[10px] font-semibold uppercase text-slate-400 block">Total Evaluated</span>
-              <span className="text-2xl font-bold font-mono text-white mt-1 block">{result.total_rows}</span>
-            </div>
-            <div className="surface-card p-4">
-              <span className="text-[10px] font-semibold uppercase text-rose-400 block">Critical Risk</span>
-              <span className="text-2xl font-bold font-mono text-rose-400 mt-1 block">
-                {result.risk_distribution['Critical Risk'] || 0}
-              </span>
-            </div>
-            <div className="surface-card p-4">
-              <span className="text-[10px] font-semibold uppercase text-amber-400 block">High Risk</span>
-              <span className="text-2xl font-bold font-mono text-amber-400 mt-1 block">
-                {result.risk_distribution['High Risk'] || 0}
-              </span>
-            </div>
-            <div className="surface-card p-4">
-              <span className="text-[10px] font-semibold uppercase text-emerald-400 block">Low / Moderate Risk</span>
-              <span className="text-2xl font-bold font-mono text-emerald-400 mt-1 block">
-                {(result.risk_distribution['Low Risk'] || 0) + (result.risk_distribution['Moderate Risk'] || 0)}
-              </span>
-            </div>
-          </div>
+        <>
+          <section aria-label="Batch summary" className="stat-grid grid-cols-2 lg:grid-cols-4">
+            <StatCard title="Orders scored" value={result.total_rows.toLocaleString()} accentColor="slate" />
+            <StatCard title="Critical" value={(result.risk_distribution['Critical Risk'] || 0).toLocaleString()} accentColor="rose" />
+            <StatCard title="High" value={(result.risk_distribution['High Risk'] || 0).toLocaleString()} accentColor="amber" />
+            <StatCard
+              title="Low or moderate"
+              value={((result.risk_distribution['Low Risk'] || 0) + (result.risk_distribution['Moderate Risk'] || 0)).toLocaleString()}
+              accentColor="emerald"
+            />
+          </section>
 
-          {/* Results Table Header & Download Action */}
-          <div className="surface-card overflow-hidden">
-            <div className="p-4 border-b border-white/5 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold text-white">Batch Assessment Results</span>
-                <span className="text-xs text-slate-400">({result.results.length} rows)</span>
+          <section className="surface-card overflow-hidden" aria-labelledby="results-title">
+            <div className="panel-header">
+              <div>
+                <h2 id="results-title" className="panel-title">Results</h2>
+                <p className="font-mono text-xs text-ink-muted tabular-nums">{filteredResults.length} of {result.results.length} rows</p>
               </div>
-
-              <div className="flex items-center gap-2.5">
-                <select
-                  value={riskFilter}
-                  onChange={(e) => setRiskFilter(e.target.value)}
-                  className="input-saas py-1 text-xs"
-                >
-                  <option value="all">All Risk Tiers</option>
-                  <option value="Critical Risk">Critical Risk Only</option>
-                  <option value="High Risk">High Risk Only</option>
-                  <option value="Moderate Risk">Moderate Risk Only</option>
-                  <option value="Low Risk">Low Risk Only</option>
-                </select>
-
-                <button
-                  onClick={handleDownloadResults}
-                  className="flex items-center gap-1.5 rounded-lg bg-sky-500/10 px-3 py-1.5 text-xs font-medium text-sky-400 border border-sky-500/20 hover:bg-sky-500/20 transition-colors"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Download Scored Manifest CSV</span>
+              <div className="flex items-center gap-2">
+                <label>
+                  <span className="sr-only">Risk band</span>
+                  <select value={riskFilter} onChange={(e) => setRiskFilter(e.target.value)} className="input-saas py-1">
+                    <option value="all">All risk bands</option>
+                    <option value="Critical Risk">Critical</option>
+                    <option value="High Risk">High</option>
+                    <option value="Moderate Risk">Moderate</option>
+                    <option value="Low Risk">Low</option>
+                  </select>
+                </label>
+                <button type="button" onClick={handleDownloadResults} className="btn btn-secondary">
+                  <Download className="h-4 w-4 text-ink-faint" />
+                  Download CSV
                 </button>
               </div>
             </div>
 
-            {/* Results Table */}
-            <div className="overflow-x-auto max-h-96">
-              <table className="w-full text-left text-xs">
-                <thead className="sticky top-0 bg-[#0E1422] border-b border-white/5 text-[10px] uppercase text-slate-400">
+            <div className="max-h-[28rem] overflow-auto">
+              <table className="data-table">
+                <thead>
                   <tr>
-                    <th className="py-2.5 px-4">Row</th>
-                    <th className="py-2.5 px-4">Shipment Ref</th>
-                    <th className="py-2.5 px-4">Shipping Method</th>
-                    <th className="py-2.5 px-4 text-right">Delay Probability</th>
-                    <th className="py-2.5 px-4">Risk Tier</th>
-                    <th className="py-2.5 px-4">Predicted Decision</th>
+                    <th>Row</th>
+                    <th>Order</th>
+                    <th>Mode</th>
+                    <th className="text-right">Delay probability</th>
+                    <th>Risk</th>
+                    <th>Prediction</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5">
+                <tbody>
                   {filteredResults.map((r) => {
                     const prob = r.predicted_probability || 0;
                     return (
                       <tr key={r.row_index} className="table-row-saas">
-                        <td className="py-2.5 px-4 text-slate-500 font-mono">#{r.row_index}</td>
-                        <td className="py-2.5 px-4 font-mono text-white">#{r.order_id || 'N/A'}</td>
-                        <td className="py-2.5 px-4 text-slate-300">{r.shipping_mode}</td>
-                        <td className="py-2.5 px-4 text-right font-mono font-medium text-white tabular-nums">
-                          {(prob * 100).toFixed(1)}%
+                        <td className="font-mono text-ink-faint tabular-nums">{r.row_index}</td>
+                        <td className="font-mono text-ink">{r.order_id || '—'}</td>
+                        <td className="text-ink-muted">{r.shipping_mode}</td>
+                        <td className="text-right font-mono text-ink tabular-nums">{(prob * 100).toFixed(1)}%</td>
+                        <td>
+                          <RiskBadge category={r.risk_category} />
                         </td>
-                        <td className="py-2.5 px-4">
-                          <RiskBadge category={r.risk_category} size="sm" />
-                        </td>
-                        <td className="py-2.5 px-4">
-                          <span
-                            className={`text-[11px] font-medium ${
-                              r.predicted_class === 1 ? 'text-rose-400' : 'text-emerald-400'
-                            }`}
-                          >
-                            {r.predicted_class === 1 ? 'Delayed (> 42%)' : 'On-Time'}
-                          </span>
+                        <td className={`text-xs ${r.predicted_class === 1 ? 'text-risk-critical' : 'text-risk-low'}`}>
+                          {r.predicted_class === 1 ? 'Late (above 42%)' : 'On time'}
                         </td>
                       </tr>
                     );
@@ -282,10 +213,9 @@ export const BatchAssessmentPage: React.FC = () => {
                 </tbody>
               </table>
             </div>
-          </div>
-        </div>
+          </section>
+        </>
       )}
     </div>
   );
 };
-

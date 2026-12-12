@@ -104,7 +104,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-[#090D16] text-slate-100 font-sans antialiased selection:bg-sky-500/20 selection:text-sky-300">
+    <div className="flex min-h-screen bg-canvas font-sans text-ink antialiased">
       {/* Sidebar Navigation */}
       <Sidebar
         currentTab={currentTab}
@@ -119,8 +119,8 @@ export const App: React.FC = () => {
 
       {/* Main Content Area */}
       <div
-        className={`flex min-w-0 flex-1 flex-col transition-all duration-300 pl-0 ${
-          sidebarCollapsed ? 'md:pl-18' : 'md:pl-64'
+        className={`flex min-w-0 flex-1 flex-col transition-[padding] duration-200 pl-0 ${
+          sidebarCollapsed ? 'md:pl-14' : 'md:pl-60'
         }`}
       >
         <Header
@@ -130,7 +130,7 @@ export const App: React.FC = () => {
           onToggleMobileMenu={() => setMobileMenuOpen(!mobileMenuOpen)}
         />
 
-        <main className="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto">
+        <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-5 sm:px-6">
           {renderActivePage()}
         </main>
       </div>

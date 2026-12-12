@@ -8,46 +8,43 @@ interface RiskBadgeProps {
   size?: 'sm' | 'md' | 'lg';
 }
 
+const LEVELS = [
+  { key: 'critical', label: 'Critical', bars: 4, text: 'text-risk-critical', fill: 'bg-risk-critical' },
+  { key: 'high', label: 'High', bars: 3, text: 'text-risk-high', fill: 'bg-risk-high' },
+  { key: 'moderate', label: 'Moderate', bars: 2, text: 'text-risk-moderate', fill: 'bg-risk-moderate' },
+  { key: 'low', label: 'Low', bars: 1, text: 'text-risk-low', fill: 'bg-risk-low' },
+] as const;
+
+export const riskLevel = (category: string) => {
+  const c = category.toLowerCase();
+  return LEVELS.find((l) => c.includes(l.key)) ?? LEVELS[3];
+};
+
+/**
+ * Risk band shown as a four-segment meter plus label, so the level reads without
+ * relying on color alone.
+ */
 export const RiskBadge: React.FC<RiskBadgeProps> = ({
   category = 'Low Risk',
   probability,
   showProbability = false,
   size = 'md',
 }) => {
-  let badgeColor = 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30';
-  let dotColor = 'bg-emerald-400';
-
-  const catStr = String(category).toLowerCase();
-
-  if (catStr.includes('critical')) {
-    badgeColor = 'bg-red-500/10 text-red-400 border-red-500/30 shadow-glowRed';
-    dotColor = 'bg-red-500 animate-pulse';
-  } else if (catStr.includes('high')) {
-    badgeColor = 'bg-orange-500/10 text-orange-400 border-orange-500/30';
-    dotColor = 'bg-orange-400';
-  } else if (catStr.includes('moderate')) {
-    badgeColor = 'bg-amber-500/10 text-amber-400 border-amber-500/30';
-    dotColor = 'bg-amber-400';
-  }
-
-  const sizeClasses = {
-    sm: 'px-2 py-0.5 text-xs',
-    md: 'px-2.5 py-1 text-xs',
-    lg: 'px-3 py-1.5 text-sm',
-  };
+  const level = riskLevel(String(category));
+  const textSize = size === 'lg' ? 'text-sm' : 'text-xs';
+  const segH = size === 'lg' ? 'h-3' : 'h-2.5';
 
   return (
-    <span
-      className={`inline-flex items-center gap-1.5 font-medium rounded-full border ${badgeColor} ${sizeClasses[size]} transition-all`}
-    >
-      <span className={`w-1.5 h-1.5 rounded-full ${dotColor}`} />
-      <span>{category}</span>
+    <span className={`inline-flex items-center gap-2 whitespace-nowrap ${textSize}`} title={String(category)}>
+      <span className="inline-flex items-end gap-[2px]" aria-hidden="true">
+        {[1, 2, 3, 4].map((i) => (
+          <span key={i} className={`w-[3px] rounded-[1px] ${segH} ${i <= level.bars ? level.fill : 'bg-line-strong'}`} />
+        ))}
+      </span>
+      <span className={`font-medium ${level.text}`}>{level.label}</span>
       {showProbability && probability !== undefined && (
-        <span className="font-mono opacity-80 pl-1 border-l border-white/10">
-          {(probability * 100).toFixed(1)}%
-        </span>
+        <span className="font-mono text-ink-muted tabular-nums">{(probability * 100).toFixed(1)}%</span>
       )}
     </span>
   );
 };
-

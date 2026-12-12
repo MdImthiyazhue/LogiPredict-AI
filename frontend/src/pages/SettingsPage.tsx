@@ -24,8 +24,8 @@ const PROVIDERS = [
 
 const Row: React.FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => (
   <div className="flex flex-wrap justify-between gap-x-4 gap-y-0.5 py-2">
-    <dt className="text-slate-400">{label}</dt>
-    <dd className="text-right font-medium text-slate-200">{children}</dd>
+    <dt className="text-ink-muted">{label}</dt>
+    <dd className="text-right font-medium text-ink">{children}</dd>
   </div>
 );
 
@@ -36,8 +36,8 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ health }) => {
   return (
     <div className="max-w-4xl space-y-6">
       <section className="surface-card p-6">
-        <h2 className="text-sm font-semibold text-white">Review threshold</h2>
-        <p className="mt-1 text-xs leading-relaxed text-slate-400">
+        <h2 className="text-sm font-semibold text-ink">Review threshold</h2>
+        <p className="mt-1 text-xs leading-relaxed text-ink-muted">
           The Risk Assessment page flags an order for review when its delay probability reaches this value. On the test
           data, 50% caught 59% of late orders with 90% precision, and 42% caught 64% with 82% precision.
         </p>
@@ -50,30 +50,30 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ health }) => {
             value={threshold}
             aria-label="Review threshold in percent"
             onChange={(event) => saveSettings({ ...settings, decisionThreshold: Number(event.target.value) / 100 })}
-            className="w-full cursor-pointer accent-sky-400"
+            className="w-full cursor-pointer accent-accent"
           />
-          <span className="w-12 text-right text-base font-semibold tabular-nums text-sky-400">{threshold}%</span>
+          <span className="w-12 text-right text-base font-semibold tabular-nums text-accent">{threshold}%</span>
         </div>
-        <p className="mt-4 text-[11px] text-slate-500">
+        <p className="mt-4 text-[11px] text-ink-faint">
           Risk tiers are fixed: {RISK_TIERS.map(([tier, range]) => `${tier} ${range}`).join(', ')}.
         </p>
 
-        <label className="mt-5 flex cursor-pointer items-center gap-2.5 border-t border-white/5 pt-5 text-xs text-slate-300">
+        <label className="mt-5 flex cursor-pointer items-center gap-2.5 border-t border-line pt-5 text-xs text-ink-muted">
           <input
             type="checkbox"
             checked={settings.showHistoricalBadges}
             onChange={(event) => saveSettings({ ...settings, showHistoricalBadges: event.target.checked })}
-            className="accent-sky-400"
+            className="accent-accent"
           />
-          Show the "Historical Dataset Demo" label in the header
+          Show the “Historical data” label in the header
         </label>
 
-        <div className="mt-5 flex items-center justify-between border-t border-white/5 pt-4 text-[11px] text-slate-500">
+        <div className="mt-5 flex items-center justify-between border-t border-line pt-4 text-[11px] text-ink-faint">
           <span>Changes are saved in this browser as you make them.</span>
           <button
             type="button"
             onClick={() => saveSettings(DEFAULT_SETTINGS)}
-            className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-white"
+            className="flex items-center gap-1.5 text-xs text-ink-muted hover:text-ink"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Reset to defaults
@@ -82,9 +82,9 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ health }) => {
       </section>
 
       <section className="surface-card p-6">
-        <h2 className="text-sm font-semibold text-white">System status</h2>
+        <h2 className="text-sm font-semibold text-ink">System status</h2>
         {health ? (
-          <dl className="mt-2 divide-y divide-white/5 text-xs">
+          <dl className="mt-2 divide-y divide-line text-xs">
             <Row label="Language model">
               {health.copilot.mode === 'llm' ? `${health.copilot.label} · ${health.copilot.model}` : 'None (offline mode)'}
             </Row>
@@ -103,22 +103,22 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ health }) => {
             </Row>
           </dl>
         ) : (
-          <p className="mt-2 text-xs text-rose-300">The backend is not reachable.</p>
+          <p className="mt-2 text-xs text-risk-critical">The backend is not reachable.</p>
         )}
       </section>
 
       {health?.copilot.mode === 'offline' && (
         <section className="surface-card p-6 text-xs">
-          <h2 className="text-sm font-semibold text-white">Connect a language model</h2>
-          <p className="mt-1 leading-relaxed text-slate-400">
-            {health.copilot.reason} Add one of these lines to the <code className="text-slate-200">.env</code> file in the
+          <h2 className="text-sm font-semibold text-ink">Connect a language model</h2>
+          <p className="mt-1 leading-relaxed text-ink-muted">
+            {health.copilot.reason} Add one of these lines to the <code className="text-ink">.env</code> file in the
             project folder and restart the backend. With a hosted provider, your questions and the data needed to answer
             them are sent to that provider. With Ollama, everything stays on this computer.
           </p>
-          <dl className="mt-3 divide-y divide-white/5">
+          <dl className="mt-3 divide-y divide-line">
             {PROVIDERS.map(([name, line]) => (
               <Row key={name} label={name}>
-                <code className="text-sky-300">{line}</code>
+                <code className="text-accent">{line}</code>
               </Row>
             ))}
           </dl>

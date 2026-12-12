@@ -1,42 +1,20 @@
 import React, { useEffect, useState } from 'react';
-import {
-  AlertTriangle,
-  ArrowRight,
-  BarChart3,
-  CheckCircle2,
-  Clock,
-  ExternalLink,
-  Eye,
-  Filter,
-  Gauge,
-  Package,
-  RefreshCw,
-  Search,
-  ShieldAlert,
-  Sparkles,
-  TrendingDown,
-  TrendingUp,
-  Truck,
-} from 'lucide-react';
-import {
-  Bar,
-  BarChart,
-  Cell,
-  Legend,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
+import { ArrowRight, Check, ChevronRight, RefreshCw, Search, X } from 'lucide-react';
 import { ModelLimitationBanner } from '../components/common/ModelLimitationBanner';
 import { RiskBadge } from '../components/common/RiskBadge';
 import { StatCard } from '../components/common/StatCard';
 import { fetchDashboardSummary, fetchRecommendations, fetchShipments, fetchShippingModeAnalytics } from '../services/api';
+import { rateColor } from '../services/theme';
 import { DashboardSummary, ModeMetric, RecommendationItem, ShipmentListItem } from '../types';
 
 interface OverviewPageProps {
   onNavigate: (tab: string, context?: any) => void;
 }
+
+const PRIORITY_STYLE: Record<string, string> = {
+  Critical: 'text-risk-critical',
+  High: 'text-risk-high',
+};
 
 export const OverviewPage: React.FC<OverviewPageProps> = ({ onNavigate }) => {
   const [summary, setSummary] = useState<DashboardSummary | null>(null);
@@ -46,7 +24,6 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ onNavigate }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Search & filter for priority queue
   const [searchQuery, setSearchQuery] = useState('');
   const [modeFilter, setModeFilter] = useState('all');
 
@@ -69,26 +46,25 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ onNavigate }) => {
       setPriorityShipments(shipData.items);
       setRecommendations(recData.recommendations);
     } catch (err: any) {
-      setError(err.message || 'Failed to load operational overview data');
+      setError(err.message || 'Failed to load the overview');
     } finally {
       setLoading(false);
     }
   };
 
-  // Filter priority shipments locally for immediate response
   const filteredShipments = priorityShipments.filter((s) => {
+    const q = searchQuery.toLowerCase();
     const matchesSearch =
-      searchQuery === '' ||
-      String(s.order_id).includes(searchQuery) ||
-      (s.order_city && s.order_city.toLowerCase().includes(searchQuery.toLowerCase())) ||
-      (s.market && s.market.toLowerCase().includes(searchQuery.toLowerCase()));
+      q === '' ||
+      String(s.order_id).includes(q) ||
+      (s.order_city && s.order_city.toLowerCase().includes(q)) ||
+      (s.market && s.market.toLowerCase().includes(q));
     const matchesMode = modeFilter === 'all' || s.shipping_mode === modeFilter;
     return matchesSearch && matchesMode;
   });
 
   const highRiskCount = summary
-    ? (summary.risk_category_distribution['High Risk'] || 0) +
-      (summary.risk_category_distribution['Critical Risk'] || 0)
+    ? (summary.risk_category_distribution['High Risk'] || 0) + (summary.risk_category_distribution['Critical Risk'] || 0)
     : null;
   const bestMode = modes.reduce<ModeMetric | null>(
     (best, m) => (best === null || m.delay_rate_pct < best.delay_rate_pct ? m : best),
@@ -99,138 +75,121 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ onNavigate }) => {
     .map((m) => ({
       mode: m.shipping_mode,
       delayed: m.delay_rate_pct,
-      onTime: Number((100 - m.delay_rate_pct).toFixed(1)),
-      promise: m.scheduled_days === 0 ? 'the same day' : `${m.scheduled_days} day${m.scheduled_days === 1 ? '' : 's'}`,
+      promise:
+        m.scheduled_days === 0 ? 'Promised same day' : `Promised ${m.scheduled_days} day${m.scheduled_days === 1 ? '' : 's'}`,
+      orders: m.total_orders,
     }));
 
   if (error) {
     return (
-      <div role="alert" className="surface-card p-6 text-sm text-rose-300">
-        <p>{error}</p>
-        <button type="button" onClick={loadOverviewData} className="mt-3 text-xs font-medium text-sky-400 hover:underline">
-          Try again
+      <div role="alert" className="surface-card flex items-center justify-between gap-4 p-4 text-sm">
+        <p className="text-risk-critical">Could not load the overview: {error}</p>
+        <button type="button" onClick={loadOverviewData} className="btn btn-secondary">
+          <RefreshCw className="h-4 w-4" /> Try again
         </button>
       </div>
     );
   }
 
   return (
-    <div className="space-y-6">
-      {/* Contextual Notice */}
+    <div className="space-y-5">
       <ModelLimitationBanner />
 
-      {/* Operational Summary Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* KPI strip */}
+      <section aria-label="Summary" className="stat-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
-          title="Assessed Shipments"
+          title="Orders scored"
           value={summary ? summary.total_shipments.toLocaleString() : '—'}
-          subtitle="Pre-dispatch historical orders"
-          icon={Package}
-          accentColor="brand"
-          footnote="Dataset benchmark scope"
+          subtitle="Historical orders, scored at order time"
+          accentColor="slate"
         />
         <StatCard
-          title="High & Critical Risk"
+          title="High + critical"
           value={highRiskCount === null ? '—' : highRiskCount.toLocaleString()}
           subtitle="Predicted delay probability of 50% or more"
-          icon={AlertTriangle}
           accentColor="rose"
-          footnote="Requires dispatch review"
+          footnote={
+            summary && highRiskCount !== null
+              ? `${((highRiskCount / summary.total_shipments) * 100).toFixed(1)}% of all orders`
+              : undefined
+          }
         />
         <StatCard
-          title="Order Value at Risk"
+          title="Order value at risk"
           value={summary ? `$${(summary.value_at_risk_usd / 1e6).toFixed(1)}M` : '—'}
-          subtitle="Total value of high and critical risk orders"
-          icon={ShieldAlert}
+          subtitle="Value of high and critical risk orders"
           accentColor="amber"
-          footnote={summary ? `Of $${(summary.total_revenue_usd / 1e6).toFixed(1)}M in all orders` : undefined}
+          footnote={summary ? `Of $${(summary.total_revenue_usd / 1e6).toFixed(1)}M across all orders` : undefined}
         />
         <StatCard
-          title="Historical On-Time Rate"
+          title="On-time rate"
           value={summary ? `${(100 - summary.historical_late_rate_pct).toFixed(1)}%` : '—'}
-          subtitle="Benchmark delivery performance"
-          icon={CheckCircle2}
+          subtitle="Orders delivered within the promised days"
           accentColor="emerald"
-          footnote="Excludes post-dispatch data"
         />
-      </div>
+      </section>
 
-      {/* Priority Shipment Queue */}
-      <div className="surface-card p-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/5">
+      {/* Priority queue */}
+      <section className="surface-card overflow-hidden" aria-labelledby="queue-title">
+        <div className="panel-header flex-col items-start sm:flex-row sm:items-center">
           <div>
-            <h2 className="text-base font-semibold text-white tracking-tight flex items-center gap-2">
-              <Clock className="w-4 h-4 text-sky-400" />
-              Priority Shipment Queue
-            </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
-              The most recent orders the model rates as high or critical risk.
-            </p>
+            <h2 id="queue-title" className="panel-title">Priority queue</h2>
+            <p className="text-xs text-ink-muted">Most recent orders rated high or critical risk.</p>
           </div>
-
-          <div className="flex flex-wrap items-center gap-2.5">
-            <div className="relative">
-              <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="relative">
+              <span className="sr-only">Search the queue</span>
+              <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-faint" />
               <input
-                type="text"
-                placeholder="Search order, city..."
+                type="search"
+                placeholder="Order, city or market"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="input-saas pl-8 py-1 text-xs w-44 sm:w-52"
+                className="input-saas w-48 py-1 pl-8"
               />
-            </div>
-
-            <select
-              value={modeFilter}
-              onChange={(e) => setModeFilter(e.target.value)}
-              className="input-saas py-1 text-xs"
-            >
-              <option value="all">All Methods</option>
-              <option value="First Class">First Class</option>
-              <option value="Same Day">Same Day</option>
-              <option value="Second Class">Second Class</option>
-              <option value="Standard Class">Standard Class</option>
-            </select>
-
-            <button
-              onClick={() => onNavigate('monitor')}
-              className="text-xs font-medium text-sky-400 hover:text-sky-300 flex items-center gap-1 transition-colors pl-2"
-            >
-              <span>View All</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+            </label>
+            <label>
+              <span className="sr-only">Shipping mode</span>
+              <select value={modeFilter} onChange={(e) => setModeFilter(e.target.value)} className="input-saas py-1">
+                <option value="all">All modes</option>
+                <option value="Same Day">Same Day</option>
+                <option value="First Class">First Class</option>
+                <option value="Second Class">Second Class</option>
+                <option value="Standard Class">Standard Class</option>
+              </select>
+            </label>
+            <button type="button" onClick={() => onNavigate('monitor')} className="btn btn-ghost btn-sm">
+              All shipments <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>
 
-        {/* Table View */}
-        <div className="overflow-x-auto mt-2">
-          <table className="w-full text-left text-xs">
+        <div className="overflow-x-auto">
+          <table className="data-table">
             <thead>
-              <tr className="border-b border-white/5 text-slate-400 font-medium uppercase text-[10px] tracking-wider">
-                <th className="py-3 px-3">Shipment Ref</th>
-                <th className="py-3 px-3">Order Date</th>
-                <th className="py-3 px-3">Shipping Method</th>
-                <th className="py-3 px-3">Destination</th>
-                <th className="py-3 px-3 text-right">Items & Value</th>
-                <th className="py-3 px-3">Delay Risk</th>
-                <th className="py-3 px-3">Historical Outcome</th>
-                <th className="py-3 px-3 text-right">Actions</th>
+              <tr>
+                <th>Order</th>
+                <th>Placed</th>
+                <th>Mode</th>
+                <th>Destination</th>
+                <th className="text-right">Value</th>
+                <th>Predicted risk</th>
+                <th>Actual outcome</th>
+                <th className="text-right"><span className="sr-only">Actions</span></th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5">
+            <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={8} className="py-8 text-center text-slate-400">
-                    <div className="flex items-center justify-center gap-2">
-                      <RefreshCw className="w-4 h-4 animate-spin text-sky-400" />
-                      <span>Loading priority shipment records...</span>
-                    </div>
+                  <td colSpan={8} className="py-10 text-center text-ink-muted">
+                    <RefreshCw className="mr-2 inline h-4 w-4 animate-spin text-ink-faint" />
+                    Loading orders…
                   </td>
                 </tr>
               ) : filteredShipments.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="py-8 text-center text-slate-400">
-                    No shipments found matching criteria.
+                  <td colSpan={8} className="py-10 text-center text-ink-muted">
+                    No orders match this search.
                   </td>
                 </tr>
               ) : (
@@ -238,76 +197,47 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ onNavigate }) => {
                   const isLate = s.late_delivery_risk === 1;
                   return (
                     <tr key={s.order_id} className="table-row-saas">
-                      <td className="py-3 px-3 font-mono font-medium text-white">
-                        #{s.order_id}
+                      <td>
+                        <button
+                          type="button"
+                          onClick={() => onNavigate('monitor', { orderId: s.order_id })}
+                          className="font-mono font-medium text-ink hover:text-accent hover:underline"
+                        >
+                          {s.order_id}
+                        </button>
                       </td>
-                      <td className="py-3 px-3 text-slate-400">
+                      <td className="whitespace-nowrap font-mono text-xs text-ink-muted tabular-nums">
                         {s.order_date ? s.order_date.substring(0, 10) : '—'}
                       </td>
-                      <td className="py-3 px-3">
-                        <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium ${
-                            s.shipping_mode === 'First Class'
-                              ? 'bg-rose-500/10 text-rose-300 border border-rose-500/20'
-                              : s.shipping_mode === 'Same Day'
-                              ? 'bg-amber-500/10 text-amber-300 border border-amber-500/20'
-                              : 'bg-slate-800 text-slate-300'
-                          }`}
-                        >
-                          {s.shipping_mode}
-                        </span>
+                      <td className="whitespace-nowrap text-ink">{s.shipping_mode}</td>
+                      <td className="max-w-[180px] truncate text-ink-muted">
+                        {s.order_city || s.order_country || s.market || '—'}
                       </td>
-                      <td className="py-3 px-3 text-slate-300">
-                        <span className="truncate block max-w-[160px]">
-                          {s.order_city || s.order_country || s.market || 'Regional'}
-                        </span>
-                      </td>
-                      <td className="py-3 px-3 text-right tabular-nums text-slate-300">
-                        <span className="font-semibold text-white">
-                          ${s.order_total_value?.toFixed(2) || '0.00'}
-                        </span>
-                        <span className="text-[10px] text-slate-500 block">
+                      <td className="text-right font-mono tabular-nums text-ink">
+                        ${s.order_total_value?.toFixed(2) || '0.00'}
+                        <span className="block text-2xs text-ink-faint">
                           {s.items_in_order || 1} item{(s.items_in_order || 1) > 1 ? 's' : ''}
                         </span>
                       </td>
-                      <td className="py-3 px-3">
+                      <td>
                         {s.risk_category && (
-                          <RiskBadge category={s.risk_category} probability={s.predicted_probability ?? undefined} showProbability size="sm" />
+                          <RiskBadge category={s.risk_category} probability={s.predicted_probability ?? undefined} showProbability />
                         )}
                       </td>
-                      <td className="py-3 px-3">
-                        <span
-                          className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium ${
-                            isLate
-                              ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
-                              : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-                          }`}
-                        >
-                          <span
-                            className={`w-1.5 h-1.5 rounded-full ${
-                              isLate ? 'bg-rose-400' : 'bg-emerald-400'
-                            }`}
-                          />
-                          {isLate ? 'Exceeded SLA' : 'Met SLA'}
+                      <td>
+                        <span className={`inline-flex items-center gap-1 text-xs ${isLate ? 'text-risk-critical' : 'text-risk-low'}`}>
+                          {isLate ? <X className="h-3.5 w-3.5" /> : <Check className="h-3.5 w-3.5" />}
+                          {isLate ? 'Late' : 'On time'}
                         </span>
                       </td>
-                      <td className="py-3 px-3 text-right">
-                        <div className="flex items-center justify-end gap-1.5">
-                          <button
-                            onClick={() => onNavigate('assessment', { order: s })}
-                            className="rounded px-2 py-1 text-[11px] font-medium text-sky-400 hover:bg-sky-500/10 transition-colors"
-                            title="Assess Risk with Pre-Dispatch Attributes"
-                          >
-                            Assess Risk
-                          </button>
-                          <button
-                            onClick={() => onNavigate('monitor', { orderId: s.order_id })}
-                            className="rounded p-1 text-slate-400 hover:text-white hover:bg-white/5 transition-colors"
-                            title="View Details"
-                          >
-                            <Eye className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
+                      <td className="text-right">
+                        <button
+                          type="button"
+                          onClick={() => onNavigate('assessment', { order: s })}
+                          className="btn btn-ghost btn-sm"
+                        >
+                          Re-score
+                        </button>
                       </td>
                     </tr>
                   );
@@ -316,132 +246,93 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ onNavigate }) => {
             </tbody>
           </table>
         </div>
-      </div>
+      </section>
 
-      {/* Two-Column Grid: Risk Overview & Actionable Guidance */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Left: Shipping Mode Reliability Comparison */}
-        <div className="surface-card p-5">
-          <div className="flex items-center justify-between pb-3 border-b border-white/5">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-5">
+        {/* Delay rate by mode */}
+        <section className="surface-card lg:col-span-3" aria-labelledby="mode-title">
+          <div className="panel-header">
             <div>
-              <h3 className="text-sm font-semibold text-white tracking-tight flex items-center gap-1.5">
-                <BarChart3 className="w-4 h-4 text-sky-400" />
-                Historical Delay Prevalence by Shipping Method
-              </h3>
-              <p className="text-[11px] text-slate-400 mt-0.5">
-                Comparative delay percentage across fulfillment SLAs in the benchmark dataset.
-              </p>
+              <h2 id="mode-title" className="panel-title">Late deliveries by shipping mode</h2>
+              <p className="text-xs text-ink-muted">Share of historical orders that missed their promised date.</p>
             </div>
           </div>
 
-          <div className="h-64 mt-4">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={modeData} layout="vertical" margin={{ top: 5, right: 30, left: 40, bottom: 5 }}>
-                <XAxis type="number" domain={[0, 100]} unit="%" tick={{ fill: '#94A3B8', fontSize: 11 }} />
-                <YAxis dataKey="mode" type="category" tick={{ fill: '#CBD5E1', fontSize: 11 }} width={90} />
-                <Tooltip
-                  content={({ active, payload }) => {
-                    if (active && payload && payload.length) {
-                      const d = payload[0].payload;
-                      return (
-                        <div className="rounded-lg bg-slate-900 border border-white/10 p-2.5 text-xs shadow-xl">
-                          <p className="font-semibold text-white mb-1">{d.mode}</p>
-                          <p className="text-rose-400">Historical Delay Rate: {d.delayed}%</p>
-                          <p className="text-emerald-400">On-Time Rate: {d.onTime}%</p>
-                          <p className="text-[10px] text-slate-400 mt-1 italic border-t border-white/5 pt-1">
-                            Promised in {d.promise}
-                          </p>
-                        </div>
-                      );
-                    }
-                    return null;
-                  }}
-                />
-                <Bar dataKey="delayed" name="Delayed (%)" fill="#F43F5E" radius={[0, 4, 4, 0]}>
-                  {modeData.map((entry, index) => (
-                    <Cell
-                      key={`cell-${index}`}
-                      fill={entry.mode === 'First Class' ? '#F43F5E' : entry.mode === 'Standard Class' ? '#38BDF8' : '#F59E0B'}
-                    />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-
-          <div className="rounded-md bg-black/20 p-2.5 border border-white/5 mt-2 text-[11px] text-slate-400">
-            <span className="font-medium text-slate-300">Operational Takeaway:</span> First Class orders always took 2 days against a 1-day promise, so all of them were late. {bestMode && `${bestMode.shipping_mode} has the lowest delay rate (${bestMode.delay_rate_pct.toFixed(1)}%), helped by its ${bestMode.scheduled_days}-day window.`}
-          </div>
-        </div>
-
-        {/* Right: Operational Recommendations Preview */}
-        <div className="surface-card p-5">
-          <div className="flex items-center justify-between pb-3 border-b border-white/5">
-            <div>
-              <h3 className="text-sm font-semibold text-white tracking-tight flex items-center gap-1.5">
-                <AlertTriangle className="w-4 h-4 text-amber-400" />
-                Recommended Operational Actions
-              </h3>
-              <p className="text-[11px] text-slate-400 mt-0.5">
-                Prioritized human interventions to prevent SLA penalties before dispatch.
-              </p>
-            </div>
-            <button
-              onClick={() => onNavigate('recommendations')}
-              className="text-xs font-medium text-sky-400 hover:text-sky-300 flex items-center gap-1"
-            >
-              <span>All Actions</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-
-          <div className="mt-3 space-y-2.5">
-            {recommendations.slice(0, 3).map((rec) => (
-              <div
-                key={rec.id}
-                onClick={() => onNavigate('recommendations')}
-                className="group p-3 rounded-lg bg-black/20 border border-white/5 hover:border-white/15 transition-all cursor-pointer"
-              >
-                <div className="flex items-center justify-between gap-2 mb-1">
-                  <div className="flex min-w-0 items-center gap-2">
-                    <span
-                      className={`text-[10px] font-semibold px-2 py-0.5 rounded ${
-                        rec.priority === 'Critical'
-                          ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
-                          : rec.priority === 'High'
-                          ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
-                          : 'bg-sky-500/10 text-sky-400 border border-sky-500/20'
-                      }`}
-                    >
-                      {rec.priority}
-                    </span>
-                    <span className="text-xs font-semibold text-white group-hover:text-sky-400 transition-colors truncate">
-                      {rec.title}
-                    </span>
+          <div className="px-4 py-4">
+            <div className="grid grid-cols-[minmax(0,7.5rem)_1fr_3.5rem] items-center gap-x-3 gap-y-3 text-[13px]">
+              <span className="eyebrow">Mode</span>
+              <span className="eyebrow">Late share</span>
+              <span className="eyebrow text-right">Late</span>
+              {modeData.map((d) => (
+                <React.Fragment key={d.mode}>
+                  <div className="min-w-0">
+                    <div className="truncate font-medium text-ink">{d.mode}</div>
+                    <div className="text-2xs text-ink-faint">{d.promise}</div>
                   </div>
-                  <span className="text-[10px] text-slate-500 shrink-0">
-                    {rec.impact_scope}
-                  </span>
-                </div>
-                <p className="text-[11px] text-slate-400 line-clamp-2 leading-relaxed">
-                  {rec.suggested_action}
-                </p>
-              </div>
-            ))}
+                  <div
+                    className="group relative h-5 rounded-sm bg-sunken"
+                    title={`${d.mode}: ${d.delayed.toFixed(1)}% late of ${d.orders.toLocaleString()} orders. ${d.promise}.`}
+                  >
+                    <div
+                      className="h-full rounded-r-sm transition-opacity group-hover:opacity-80"
+                      style={{ width: `${d.delayed}%`, backgroundColor: rateColor(d.delayed) }}
+                    />
+                    <div className="pointer-events-none absolute inset-y-0 left-1/2 border-l border-dashed border-line-strong" aria-hidden="true" />
+                  </div>
+                  <span className="text-right font-mono tabular-nums text-ink">{d.delayed.toFixed(1)}%</span>
+                </React.Fragment>
+              ))}
+            </div>
+            <p className="mt-1 pl-[calc(7.5rem+0.75rem)] text-2xs text-ink-faint">Dashed line marks 50%.</p>
           </div>
 
-          <div className="mt-3.5 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-slate-400">
-            <span>Decision-support suggestions for dispatchers.</span>
-            <button
-              onClick={() => onNavigate('recommendations')}
-              className="text-sky-400 hover:underline font-medium"
-            >
-              Open Recommendations Workspace &rarr;
+          <p className="border-t border-line bg-sunken px-4 py-2.5 text-xs leading-relaxed text-ink-muted">
+            First Class always took 2 days against a 1-day promise, so every order was late.
+            {bestMode &&
+              ` ${bestMode.shipping_mode} is the most reliable at ${bestMode.delay_rate_pct.toFixed(1)}% late, helped by its ${bestMode.scheduled_days}-day window.`}
+          </p>
+        </section>
+
+        {/* Actions */}
+        <section className="surface-card flex flex-col lg:col-span-2" aria-labelledby="actions-title">
+          <div className="panel-header">
+            <div>
+              <h2 id="actions-title" className="panel-title">Recommended actions</h2>
+              <p className="text-xs text-ink-muted">Decisions to make before dispatch.</p>
+            </div>
+          </div>
+
+          <ul className="flex-1 divide-y divide-line">
+            {recommendations.slice(0, 3).map((rec) => (
+              <li key={rec.id}>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('recommendations')}
+                  className="group flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-sunken"
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2 text-2xs">
+                      <span className={`font-mono font-medium uppercase tracking-wide ${PRIORITY_STYLE[rec.priority] ?? 'text-ink-muted'}`}>
+                        {rec.priority}
+                      </span>
+                      <span className="text-ink-faint">{rec.impact_scope}</span>
+                    </div>
+                    <p className="mt-0.5 line-clamp-2 text-[13px] font-medium text-ink">{rec.title}</p>
+                    <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-ink-muted">{rec.suggested_action}</p>
+                  </div>
+                  <ChevronRight className="mt-4 h-4 w-4 shrink-0 text-ink-faint group-hover:text-ink" />
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          <div className="border-t border-line px-4 py-2.5">
+            <button type="button" onClick={() => onNavigate('recommendations')} className="link text-xs">
+              View all actions
             </button>
           </div>
-        </div>
+        </section>
       </div>
     </div>
   );
 };
-
