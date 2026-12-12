@@ -63,26 +63,26 @@ const SourceCard: React.FC<{
   const orderId = reference.link?.startsWith('order:') ? Number(reference.link.slice(6)) : null;
   return (
     <li
-      className={`rounded-lg border p-2.5 text-[11px] transition-colors ${
-        highlighted ? 'border-sky-400/60 bg-sky-500/10' : 'border-white/5 bg-black/30'
+      className={`rounded border p-2.5 text-xs transition-colors ${
+        highlighted ? 'border-accent bg-accent-soft' : 'border-line bg-sunken'
       }`}
     >
       <div className="flex items-start gap-2">
-        <span className="mt-px font-semibold text-sky-300">{reference.number}</span>
-        <Icon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
+        <span className="mt-px font-mono font-medium text-accent">{reference.number}</span>
+        <Icon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-muted" />
         <div className="min-w-0">
-          <p className="font-medium text-slate-200">{reference.title}</p>
-          <p className="mt-0.5 line-clamp-3 break-words text-slate-400">{reference.content}</p>
+          <p className="font-medium text-ink">{reference.title}</p>
+          <p className="mt-0.5 line-clamp-3 break-words text-ink-muted">{reference.content}</p>
           {orderId !== null && (
             <button
               type="button"
               onClick={() => onNavigate('monitor', { orderId })}
-              className="mt-1 font-medium text-sky-400 hover:underline"
+              className="mt-1 font-medium text-accent hover:underline"
             >
               Open order
             </button>
           )}
-          {reference.source_type === 'document' && <p className="mt-1 break-all text-slate-500">{reference.link}</p>}
+          {reference.source_type === 'document' && <p className="mt-1 break-all text-ink-faint">{reference.link}</p>}
         </div>
       </div>
     </li>
@@ -96,7 +96,7 @@ const Evidence: React.FC<{
 }> = ({ response, selected, onNavigate }) => {
   const [showSteps, setShowSteps] = useState(false);
   return (
-    <div className="mt-3 space-y-2.5 border-t border-white/5 pt-3">
+    <div className="mt-3 space-y-2.5 border-t border-line pt-3">
       {response.data_references.length > 0 && (
         <ul aria-label="Sources" className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {response.data_references.map((reference) => (
@@ -110,12 +110,12 @@ const Evidence: React.FC<{
         </ul>
       )}
       {response.steps.length > 0 && (
-        <div className="text-[11px] text-slate-400">
+        <div className="text-[11px] text-ink-muted">
           <button
             type="button"
             aria-expanded={showSteps}
             onClick={() => setShowSteps(!showSteps)}
-            className="flex items-center gap-1 hover:text-slate-200"
+            className="flex items-center gap-1 hover:text-ink"
           >
             <ChevronDown className={`h-3 w-3 transition-transform ${showSteps ? '' : '-rotate-90'}`} />
             How this was answered ({response.steps.length} {response.steps.length === 1 ? 'step' : 'steps'})
@@ -123,13 +123,13 @@ const Evidence: React.FC<{
           {showSteps && (
             <ol className="mt-2 space-y-1.5">
               {response.steps.map((step, index) => (
-                <li key={index} className="rounded bg-black/30 px-2.5 py-1.5">
-                  <span className={step.ok ? 'text-slate-200' : 'text-amber-300'}>
+                <li key={index} className="rounded bg-sunken px-2.5 py-1.5">
+                  <span className={step.ok ? 'text-ink' : 'text-risk-moderate'}>
                     {step.label}
                     {step.ok ? '' : ' (failed)'}
                   </span>
-                  <span className="text-slate-500"> · {step.duration_ms} ms</span>
-                  <code className="mt-0.5 block whitespace-pre-wrap break-words text-[10px] text-slate-500">
+                  <span className="text-ink-faint"> · {step.duration_ms} ms</span>
+                  <code className="mt-0.5 block whitespace-pre-wrap break-words text-[10px] text-ink-faint">
                     {step.sql ?? `${step.tool}(${JSON.stringify(step.args)})`}
                   </code>
                 </li>
@@ -252,10 +252,10 @@ export const AssistantPage: React.FC<AssistantPageProps> = ({
 
   return (
     <div className="surface-card flex h-[calc(100vh-112px)] min-h-[480px] flex-col overflow-hidden">
-      <div className="flex items-center justify-between gap-3 border-b border-white/5 px-5 py-3">
-        <div className="flex min-w-0 items-center gap-2 text-xs text-slate-300">
+      <div className="flex h-11 items-center justify-between gap-3 border-b border-line px-4">
+        <div className="flex min-w-0 items-center gap-2 text-xs text-ink-muted">
           <span
-            className={`h-1.5 w-1.5 shrink-0 rounded-full ${status?.mode === 'llm' ? 'bg-emerald-400' : 'bg-amber-400'}`}
+            className={`h-1.5 w-1.5 shrink-0 rounded-full ${status?.mode === 'llm' ? 'bg-risk-low' : 'bg-risk-moderate'}`}
           />
           {status?.mode === 'llm' ? (
             <span className="truncate">
@@ -264,7 +264,7 @@ export const AssistantPage: React.FC<AssistantPageProps> = ({
           ) : status ? (
             <span>
               Offline mode: answers quote data and documents directly.{' '}
-              <button type="button" onClick={() => onNavigate('settings')} className="text-sky-400 hover:underline">
+              <button type="button" onClick={() => onNavigate('settings')} className="text-accent hover:underline">
                 Connect a language model
               </button>
             </span>
@@ -276,7 +276,7 @@ export const AssistantPage: React.FC<AssistantPageProps> = ({
           <button
             type="button"
             onClick={clear}
-            className="flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-[11px] text-slate-400 hover:bg-white/5 hover:text-white"
+            className="btn btn-ghost btn-sm shrink-0"
           >
             <Trash2 className="h-3.5 w-3.5" />
             Clear chat
@@ -287,8 +287,8 @@ export const AssistantPage: React.FC<AssistantPageProps> = ({
       <div ref={scrollRef} className="flex-1 space-y-5 overflow-y-auto p-5">
         {messages.length === 0 && !busy && (
           <div className="mx-auto flex h-full max-w-2xl flex-col justify-center">
-            <h2 className="text-lg font-semibold text-white">What do you want to know about your shipments?</h2>
-            <p className="mt-1 text-xs text-slate-400">
+            <h2 className="text-lg font-semibold text-ink">Ask about your shipments</h2>
+            <p className="mt-1 text-xs text-ink-muted">
               The assistant looks up orders, runs the delay model and searches your documents, then shows its sources.
             </p>
             <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -297,7 +297,7 @@ export const AssistantPage: React.FC<AssistantPageProps> = ({
                   key={question}
                   type="button"
                   onClick={() => ask(question)}
-                  className="rounded-lg border border-white/5 bg-white/5 px-3.5 py-3 text-left text-xs text-slate-200 transition-colors hover:border-sky-500/30 hover:bg-sky-500/10"
+                  className="rounded border border-line bg-surface px-3 py-2.5 text-left text-[13px] text-ink transition-colors hover:border-accent hover:bg-sunken"
                 >
                   {question}
                 </button>
@@ -309,16 +309,16 @@ export const AssistantPage: React.FC<AssistantPageProps> = ({
         {messages.map((message) =>
           message.role === 'user' ? (
             <div key={message.id} className="flex justify-end">
-              <p className="max-w-[85%] whitespace-pre-wrap break-words rounded-xl border border-sky-500/25 bg-sky-500/15 px-4 py-2.5 text-xs leading-relaxed text-sky-50">
+              <p className="max-w-[85%] whitespace-pre-wrap break-words rounded-md bg-accent px-3.5 py-2 text-[13px] leading-relaxed text-on-accent">
                 {message.content}
               </p>
             </div>
           ) : (
             <div key={message.id} className="flex max-w-4xl gap-3">
-              <Bot className="mt-3 h-4 w-4 shrink-0 text-sky-400" />
-              <div className="min-w-0 flex-1 rounded-xl border border-white/5 bg-slate-900/80 p-4 text-xs leading-relaxed text-slate-200">
+              <Bot className="mt-3 h-4 w-4 shrink-0 text-ink-faint" />
+              <div className="min-w-0 flex-1 rounded-md border border-line bg-surface p-4 text-[13px] leading-relaxed text-ink">
                 {message.response?.notice && (
-                  <p className="mb-3 flex items-start gap-2 rounded-md border border-amber-500/20 bg-amber-500/5 px-3 py-2 text-amber-200">
+                  <p className="mb-3 flex items-start gap-2 rounded border border-risk-moderate/40 bg-risk-moderate/10 px-3 py-2 text-xs text-ink">
                     <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                     {message.response.notice}
                   </p>
@@ -337,13 +337,13 @@ export const AssistantPage: React.FC<AssistantPageProps> = ({
                 <button
                   type="button"
                   onClick={() => copy(message)}
-                  className="mt-3 flex items-center gap-1 text-[11px] text-slate-500 hover:text-slate-300"
+                  className="mt-3 flex items-center gap-1 text-[11px] text-ink-faint hover:text-ink-muted"
                 >
                   {copiedId === message.id ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
                   {copiedId === message.id ? 'Copied' : 'Copy answer'}
                 </button>
                 {message.response?.model && (
-                  <p className="mt-1 text-[10px] text-slate-500">Written by {message.response.model}</p>
+                  <p className="mt-1 text-[10px] text-ink-faint">Written by {message.response.model}</p>
                 )}
               </div>
             </div>
@@ -352,21 +352,21 @@ export const AssistantPage: React.FC<AssistantPageProps> = ({
 
         {busy && (
           <div className="flex max-w-4xl gap-3" aria-live="polite">
-            <Bot className="mt-3 h-4 w-4 shrink-0 text-sky-400" />
-            <div className="min-w-0 flex-1 space-y-3 rounded-xl border border-white/5 bg-slate-900/80 p-4 text-xs leading-relaxed text-slate-200">
+            <Bot className="mt-3 h-4 w-4 shrink-0 text-ink-faint" />
+            <div className="min-w-0 flex-1 space-y-3 rounded-md border border-line bg-surface p-4 text-[13px] leading-relaxed text-ink">
               {steps.length === 0 && !draft && (
-                <p className="flex items-center gap-2 text-slate-400">
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-sky-400" />
+                <p className="flex items-center gap-2 text-ink-muted">
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-accent" />
                   Thinking
                 </p>
               )}
               {steps.length > 0 && (
-                <ul className="space-y-1 text-slate-400">
+                <ul className="space-y-1 text-ink-muted">
                   {steps.map((step) => (
                     <li key={step.id} className="flex items-center gap-2">
-                      {step.state === 'running' && <Loader2 className="h-3.5 w-3.5 animate-spin text-sky-400" />}
-                      {step.state === 'done' && <Check className="h-3.5 w-3.5 text-emerald-400" />}
-                      {step.state === 'failed' && <X className="h-3.5 w-3.5 text-amber-400" />}
+                      {step.state === 'running' && <Loader2 className="h-3.5 w-3.5 animate-spin text-accent" />}
+                      {step.state === 'done' && <Check className="h-3.5 w-3.5 text-risk-low" />}
+                      {step.state === 'failed' && <X className="h-3.5 w-3.5 text-risk-moderate" />}
                       {step.label}
                     </li>
                   ))}
@@ -378,21 +378,21 @@ export const AssistantPage: React.FC<AssistantPageProps> = ({
         )}
 
         {error && (
-          <p role="alert" className="flex items-center gap-2 rounded-lg border border-rose-500/20 bg-rose-500/5 px-4 py-3 text-xs text-rose-300">
+          <p role="alert" className="flex items-center gap-2 rounded-md border border-risk-critical/40 bg-risk-critical/5 px-4 py-3 text-xs text-risk-critical">
             <AlertCircle className="h-4 w-4 shrink-0" />
             {error}
           </p>
         )}
       </div>
 
-      <div className="space-y-2.5 border-t border-white/5 p-4">
+      <div className="space-y-2.5 border-t border-line p-4">
         {(suggestions.length > 0 || contextOrderId) && (
           <div className="flex flex-wrap items-center gap-2">
             {contextOrderId && (
-              <span className="flex items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 py-1 pl-2.5 pr-1.5 text-[11px] font-medium text-sky-300">
+              <span className="flex items-center gap-1.5 rounded border border-line bg-sunken py-1 pl-2 pr-1.5 font-mono text-2xs text-ink">
                 <Package className="h-3 w-3" />
                 Order #{contextOrderId}
-                <button type="button" onClick={onClearContext} aria-label="Stop discussing this order" className="hover:text-white">
+                <button type="button" onClick={onClearContext} aria-label="Stop discussing this order" className="hover:text-ink">
                   <X className="h-3 w-3" />
                 </button>
               </span>
@@ -402,7 +402,7 @@ export const AssistantPage: React.FC<AssistantPageProps> = ({
                 key={question}
                 type="button"
                 onClick={() => ask(question)}
-                className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-left text-[11px] text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+                className="rounded border border-line bg-surface px-2.5 py-1 text-left text-xs text-ink-muted transition-colors hover:border-accent hover:text-ink"
               >
                 {question}
               </button>
@@ -424,13 +424,13 @@ export const AssistantPage: React.FC<AssistantPageProps> = ({
             onChange={(event) => setInput(event.target.value)}
             aria-label="Ask the assistant"
             placeholder="Ask about an order, a delay rate, a shipping mode or a document"
-            className="input-saas min-w-0 flex-1 py-2.5 text-xs"
+            className="input-saas min-w-0 flex-1 py-2"
           />
           {busy ? (
             <button
               type="button"
               onClick={() => abortRef.current?.abort()}
-              className="flex shrink-0 items-center gap-1.5 rounded-lg bg-white/10 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/20"
+              className="btn btn-secondary shrink-0"
             >
               <Square className="h-3 w-3" />
               Stop
@@ -439,14 +439,14 @@ export const AssistantPage: React.FC<AssistantPageProps> = ({
             <button
               type="submit"
               disabled={!input.trim()}
-              className="flex shrink-0 items-center gap-1.5 rounded-lg bg-sky-500 px-4 py-2.5 text-xs font-semibold text-slate-950 transition-colors hover:bg-sky-400 disabled:opacity-40"
+              className="btn btn-primary shrink-0"
             >
               <Send className="h-3.5 w-3.5" />
               Send
             </button>
           )}
         </form>
-        <p className="text-[10px] text-slate-500">
+        <p className="text-[10px] text-ink-faint">
           Based on historical orders from 2015 to 2018 and your documents. There is no live carrier tracking.
         </p>
       </div>

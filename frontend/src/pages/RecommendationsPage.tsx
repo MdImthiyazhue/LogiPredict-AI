@@ -1,23 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import {
-  AlertCircle,
-  AlertTriangle,
-  ArrowRight,
-  CheckCircle2,
-  Clock,
-  ExternalLink,
-  Filter,
-  HelpCircle,
-  Info,
-  Package,
-  RefreshCw,
-  ShieldAlert,
-  Sparkles,
-  Truck,
-} from 'lucide-react';
+import { ArrowRight, RefreshCw } from 'lucide-react';
 import { ModelLimitationBanner } from '../components/common/ModelLimitationBanner';
 import { fetchRecommendations } from '../services/api';
-import { RecommendationItem, RecommendationsResponse } from '../types';
+import { RecommendationsResponse } from '../types';
 
 interface RecommendationsPageProps {
   onNavigate: (tab: string, context?: any) => void;
@@ -57,221 +42,123 @@ export const RecommendationsPage: React.FC<RecommendationsPageProps> = ({ onNavi
       })
     : [];
 
+  const tabs = [
+    { id: 'all', label: 'All', count: data?.total_recommendations },
+    { id: 'Critical', label: 'Critical', count: data?.critical_count },
+    { id: 'High', label: 'High', count: data?.high_count },
+    { id: 'Preventive', label: 'Preventive', count: data?.preventive_count },
+    { id: 'General', label: 'Monitoring', count: data?.general_count },
+  ];
+
+  const priorityText: Record<string, string> = {
+    Critical: 'text-risk-critical',
+    High: 'text-risk-high',
+    Preventive: 'text-accent',
+    General: 'text-ink-muted',
+  };
+  const priorityMark: Record<string, string> = {
+    Critical: 'bg-risk-critical',
+    High: 'bg-risk-high',
+    Preventive: 'bg-accent',
+    General: 'bg-ink-faint',
+  };
+
   return (
-    <div className="space-y-6">
-      {/* Contextual Notice */}
+    <div className="space-y-5">
       <ModelLimitationBanner />
 
-      {/* Header Overview Banner */}
-      <div className="surface-card p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="text-[10px] uppercase font-mono tracking-wider text-amber-400 font-semibold bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
-              Decision Support Center
-            </span>
+      <section className="surface-card overflow-hidden" aria-label="Recommended actions">
+        <div className="flex flex-wrap items-end justify-between gap-3 border-b border-line px-4">
+          <div role="tablist" aria-label="Priority" className="-mb-px flex flex-wrap">
+            {tabs.map((t) => {
+              const selected = priorityFilter === t.id;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => setPriorityFilter(t.id)}
+                  className={`flex items-center gap-1.5 border-b-2 px-3 py-2.5 text-[13px] transition-colors ${
+                    selected ? 'border-accent font-medium text-ink' : 'border-transparent text-ink-muted hover:text-ink'
+                  }`}
+                >
+                  {t.label}
+                  <span className="font-mono text-2xs text-ink-faint tabular-nums">{t.count ?? 0}</span>
+                </button>
+              );
+            })}
           </div>
-          <h2 className="text-lg font-semibold text-white tracking-tight">
-            Operational Decision-Support Recommendations
-          </h2>
-          <p className="text-xs text-slate-400 mt-1 max-w-2xl leading-relaxed">
-            Data-grounded suggestions derived from historical benchmark failure patterns and pre-dispatch attributes. Designed to assist dispatchers and logistics operations managers in reviewing carrier commitments before fulfillment.
-          </p>
+          <label className="py-2">
+            <span className="sr-only">Category</span>
+            <select value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} className="input-saas py-1">
+              <option value="all">All categories</option>
+              <option value="SLA Alignment">Delivery promise</option>
+              <option value="Cutoff Compliance">Order cutoff</option>
+              <option value="Market Risk">Market</option>
+              <option value="Shipping Method">Shipping mode</option>
+            </select>
+          </label>
         </div>
 
-        {/* Priority Counts */}
-        <div className="flex items-center gap-3 shrink-0">
-          <div className="text-center px-3 py-2 rounded-lg bg-black/30 border border-white/5">
-            <span className="text-[10px] text-slate-400 block uppercase">Critical</span>
-            <span className="text-lg font-bold font-mono text-rose-400">{data?.critical_count || 0}</span>
+        {loading ? (
+          <div className="py-16 text-center text-ink-muted">
+            <RefreshCw className="mr-2 inline h-4 w-4 animate-spin text-ink-faint" />
+            Loading actions…
           </div>
-          <div className="text-center px-3 py-2 rounded-lg bg-black/30 border border-white/5">
-            <span className="text-[10px] text-slate-400 block uppercase">High</span>
-            <span className="text-lg font-bold font-mono text-amber-400">{data?.high_count || 0}</span>
+        ) : error ? (
+          <div role="alert" className="flex items-center justify-between gap-3 px-4 py-6 text-sm">
+            <span className="text-risk-critical">Could not load actions: {error}</span>
+            <button type="button" onClick={loadRecommendations} className="btn btn-secondary">
+              Try again
+            </button>
           </div>
-          <div className="text-center px-3 py-2 rounded-lg bg-black/30 border border-white/5">
-            <span className="text-[10px] text-slate-400 block uppercase">Preventive</span>
-            <span className="text-lg font-bold font-mono text-sky-400">{data?.preventive_count || 0}</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Filter Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/5 pb-2">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <button
-            onClick={() => setPriorityFilter('all')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-              priorityFilter === 'all'
-                ? 'bg-sky-500/10 text-sky-400 border border-sky-500/20 font-semibold'
-                : 'text-slate-400 hover:text-white hover:bg-white/5'
-            }`}
-          >
-            All Priorities ({data?.total_recommendations || 0})
-          </button>
-          <button
-            onClick={() => setPriorityFilter('Critical')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-              priorityFilter === 'Critical'
-                ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20 font-semibold'
-                : 'text-slate-400 hover:text-white hover:bg-white/5'
-            }`}
-          >
-            Critical Attention ({data?.critical_count || 0})
-          </button>
-          <button
-            onClick={() => setPriorityFilter('High')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-              priorityFilter === 'High'
-                ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20 font-semibold'
-                : 'text-slate-400 hover:text-white hover:bg-white/5'
-            }`}
-          >
-            High-Priority ({data?.high_count || 0})
-          </button>
-          <button
-            onClick={() => setPriorityFilter('Preventive')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-              priorityFilter === 'Preventive'
-                ? 'bg-sky-500/10 text-sky-400 border border-sky-500/20 font-semibold'
-                : 'text-slate-400 hover:text-white hover:bg-white/5'
-            }`}
-          >
-            Preventive Policies ({data?.preventive_count || 0})
-          </button>
-          <button
-            onClick={() => setPriorityFilter('General')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-              priorityFilter === 'General'
-                ? 'bg-slate-700/50 text-slate-200 border border-white/10 font-semibold'
-                : 'text-slate-400 hover:text-white hover:bg-white/5'
-            }`}
-          >
-            General Monitoring ({data?.general_count || 0})
-          </button>
-        </div>
-
-        <select
-          value={categoryFilter}
-          onChange={(e) => setCategoryFilter(e.target.value)}
-          className="input-saas py-1 text-xs"
-        >
-          <option value="all">All Categories</option>
-          <option value="SLA Alignment">SLA Alignment</option>
-          <option value="Cutoff Compliance">Cutoff Compliance</option>
-          <option value="Market Risk">Market Risk</option>
-          <option value="Shipping Method">Shipping Method</option>
-        </select>
-      </div>
-
-      {/* Recommendations Cards Grid */}
-      {loading ? (
-        <div className="surface-card p-16 text-center text-slate-400">
-          <RefreshCw className="w-5 h-5 animate-spin mx-auto text-sky-400 mb-2" />
-          <span>Generating operational recommendations...</span>
-        </div>
-      ) : error ? (
-        <div className="surface-card p-6 text-center text-rose-400 text-xs">
-          <span>{error}</span>
-        </div>
-      ) : filteredRecs.length === 0 ? (
-        <div className="surface-card p-12 text-center text-slate-400">
-          <p className="text-xs">No recommendations match the selected priority filter.</p>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {filteredRecs.map((rec) => {
-            const isCritical = rec.priority === 'Critical';
-            const isHigh = rec.priority === 'High';
-            return (
-              <div
-                key={rec.id}
-                className="surface-card p-5 space-y-4 hover:border-white/15 transition-all flex flex-col justify-between"
-              >
-                <div className="space-y-3">
-                  {/* Card Header */}
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span
-                        className={`text-[10px] font-semibold px-2 py-0.5 rounded ${
-                          isCritical
-                            ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
-                            : isHigh
-                            ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
-                            : 'bg-sky-500/10 text-sky-400 border border-sky-500/20'
-                        }`}
-                      >
-                        {rec.priority}
-                      </span>
-                      <span className="text-[10px] font-medium text-slate-400 uppercase tracking-wider">
-                        {rec.category}
-                      </span>
-                    </div>
-
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-black/20 text-slate-400 border border-white/5">
-                      Scope: {rec.impact_scope}
+        ) : filteredRecs.length === 0 ? (
+          <p className="py-16 text-center text-ink-muted">No actions match these filters.</p>
+        ) : (
+          <ul className="divide-y divide-line">
+            {filteredRecs.map((rec) => (
+              <li key={rec.id} className="grid grid-cols-1 gap-x-6 gap-y-2 px-4 py-4 md:grid-cols-[9rem_1fr_auto]">
+                <div className="flex items-start gap-2 md:flex-col md:gap-1">
+                  <span className="flex items-center gap-1.5">
+                    <span className={`h-2 w-2 rounded-[1px] ${priorityMark[rec.priority] ?? 'bg-ink-faint'}`} aria-hidden="true" />
+                    <span className={`font-mono text-2xs font-medium uppercase tracking-wide ${priorityText[rec.priority] ?? 'text-ink-muted'}`}>
+                      {rec.priority}
                     </span>
-                  </div>
-
-                  {/* Title & Reference */}
-                  <div>
-                    <h3 className="text-sm font-semibold text-white tracking-tight">
-                      {rec.title}
-                    </h3>
-                    {rec.shipment_id && (
-                      <span className="text-[11px] text-sky-400 font-mono block mt-0.5">
-                        Shipment Ref #{rec.shipment_id}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Evidence Section */}
-                  <div className="rounded-lg bg-black/20 p-3 border border-white/5 text-xs text-slate-300 space-y-1">
-                    <span className="text-[10px] font-semibold text-slate-400 uppercase block">
-                      Empirical Evidence
-                    </span>
-                    <p className="text-[11px] text-slate-400 leading-relaxed">{rec.evidence}</p>
-                  </div>
-
-                  {/* Suggested Human Action */}
-                  <div className="rounded-lg bg-sky-500/5 p-3 border border-sky-500/20 text-xs space-y-1">
-                    <span className="text-[10px] font-semibold text-sky-400 uppercase block">
-                      Suggested Human Action
-                    </span>
-                    <p className="text-[11px] text-slate-200 leading-relaxed font-medium">
-                      {rec.suggested_action}
-                    </p>
-                  </div>
+                  </span>
+                  <span className="text-2xs text-ink-faint">
+                    {rec.category} · {rec.impact_scope}
+                  </span>
                 </div>
 
-                {/* Card Footer */}
-                {rec.shipment_id && (
-                  <div className="pt-3 border-t border-white/5 flex items-center justify-between text-xs">
-                    <span className="text-[11px] text-slate-500">
-                      Pre-dispatch decision support
-                    </span>
-                    <button
-                      onClick={() => onNavigate('monitor', { orderId: rec.shipment_id })}
-                      className="text-xs text-sky-400 hover:text-sky-300 font-medium flex items-center gap-1"
-                    >
-                      <span>Inspect Shipment Details</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      )}
+                <div className="min-w-0">
+                  <h3 className="text-[13px] font-semibold text-ink">{rec.title}</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-ink-muted">{rec.evidence}</p>
+                  <p className="mt-2 border-l-2 border-accent pl-2.5 text-[13px] leading-relaxed text-ink">{rec.suggested_action}</p>
+                </div>
 
-      {/* Bottom Disclaimer */}
-      <div className="p-4 rounded-lg bg-slate-900/60 border border-white/5 text-xs text-slate-400 flex items-start gap-2.5">
-        <Info className="w-4 h-4 shrink-0 text-slate-500 mt-0.5" />
-        <p className="leading-relaxed">
-          <strong>Decision-Support Notice:</strong> The recommendations presented on this page are statistical decision-support suggestions for supply chain operations personnel. LogiPredict AI operates on historical benchmark data without live warehouse inventory or carrier GPS telemetry. Operational actions must be verified with active carrier schedules before modifying customer delivery promises.
-        </p>
-      </div>
+                <div className="md:pt-0.5">
+                  {rec.shipment_id && (
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('monitor', { orderId: rec.shipment_id })}
+                      className="btn btn-secondary btn-sm"
+                    >
+                      Order <span className="font-mono">{rec.shipment_id}</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <p className="text-xs leading-relaxed text-ink-faint">
+        These are suggestions based on historical patterns, not instructions. There is no live inventory or carrier tracking, so
+        check current carrier schedules before changing a delivery promise to a customer.
+      </p>
     </div>
   );
 };
-

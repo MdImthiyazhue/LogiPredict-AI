@@ -1,30 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import {
-  AlertCircle,
-  AlertTriangle,
-  ArrowRight,
-  CheckCircle2,
-  Clock,
-  Compass,
-  DollarSign,
-  Gauge,
-  HelpCircle,
-  Info,
-  Layers,
-  MapPin,
-  Package,
-  RotateCcw,
-  ShieldAlert,
-  Sparkles,
-  TrendingDown,
-  TrendingUp,
-  Truck,
-} from 'lucide-react';
+import { AlertCircle, Gauge, RotateCcw } from 'lucide-react';
 import { ModelLimitationBanner } from '../components/common/ModelLimitationBanner';
-import { RiskBadge } from '../components/common/RiskBadge';
+import { RiskBadge, riskLevel } from '../components/common/RiskBadge';
 import { predictSingle } from '../services/api';
 import { useSettings } from '../services/settings';
-import { FeatureContribution, PredictionInput, PredictionResponse } from '../types';
+import { PredictionInput, PredictionResponse } from '../types';
 
 interface RiskAssessmentPageProps {
   initialOrderContext?: any;
@@ -181,385 +161,289 @@ export const RiskAssessmentPage: React.FC<RiskAssessmentPageProps> = ({ initialO
     }
   };
 
+  const PRESETS = [
+    { id: 'first-class-urgent', label: 'First Class, Paris' },
+    { id: 'same-day-morning', label: 'Same Day, 9 AM' },
+    { id: 'same-day-afternoon', label: 'Same Day, 2 PM' },
+    { id: 'standard-bulk', label: 'Standard, bulk' },
+  ];
+
+  const level = result ? riskLevel(result.risk_category) : null;
+  const flagged = result ? result.predicted_probability >= decisionThreshold : false;
+  const drivers = result ? result.feature_contributions.slice(0, 5) : [];
+  const maxAbs = Math.max(0.01, ...drivers.map((d) => Math.abs(d.contribution)));
+
   return (
-    <div className="space-y-6">
-      {/* Contextual Notice */}
+    <div className="space-y-5">
       <ModelLimitationBanner />
 
-      {/* Preset Selector */}
-      <div className="surface-card p-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-sky-400" />
-          <span className="text-xs font-semibold text-white">Load Operational Preset:</span>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => loadPreset('first-class-urgent')}
-            className="px-2.5 py-1 rounded bg-black/20 hover:bg-white/10 text-[11px] text-slate-300 border border-white/5 transition-colors"
-          >
-            First Class (1-Day SLA)
-          </button>
-          <button
-            type="button"
-            onClick={() => loadPreset('same-day-morning')}
-            className="px-2.5 py-1 rounded bg-black/20 hover:bg-white/10 text-[11px] text-slate-300 border border-white/5 transition-colors"
-          >
-            Same Day Morning (&lt;12 PM)
-          </button>
-          <button
-            type="button"
-            onClick={() => loadPreset('same-day-afternoon')}
-            className="px-2.5 py-1 rounded bg-black/20 hover:bg-white/10 text-[11px] text-slate-300 border border-white/5 transition-colors"
-          >
-            Same Day Afternoon (&ge;12 PM)
-          </button>
-          <button
-            type="button"
-            onClick={() => loadPreset('standard-bulk')}
-            className="px-2.5 py-1 rounded bg-black/20 hover:bg-white/10 text-[11px] text-slate-300 border border-white/5 transition-colors"
-          >
-            Standard Class Bulk
-          </button>
-        </div>
-      </div>
-
-      {/* Main Workspace: Input Form & Assessment Result */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Form: Pre-Dispatch Attributes (7 Cols) */}
-        <form onSubmit={handleSubmit} className="lg:col-span-7 surface-card p-6 space-y-6">
-          <div>
-            <h2 className="text-base font-semibold text-white tracking-tight flex items-center gap-2">
-              <Gauge className="w-4 h-4 text-sky-400" />
-              Pre-Dispatch Shipment Attributes
-            </h2>
-            <p className="text-xs text-slate-400 mt-1">
-              Enter approved order parameters available prior to warehouse fulfillment. Post-fulfillment metrics are strictly excluded to avoid data leakage.
-            </p>
+      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
+        {/* Order form */}
+        <form onSubmit={handleSubmit} className="surface-card lg:col-span-7">
+          <div className="panel-header">
+            <div>
+              <h2 className="panel-title">Order details</h2>
+              <p className="text-xs text-ink-muted">Only what is known when the order is placed.</p>
+            </div>
           </div>
-
-          {/* Section 1: Shipment & SLA Parameters */}
-          <div className="space-y-3 pt-2 border-t border-white/5">
-            <h3 className="text-xs font-semibold text-sky-400 uppercase tracking-wider flex items-center gap-1.5">
-              <Truck className="w-3.5 h-3.5" />
-              1. Shipment & SLA Parameters
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="text-[11px] font-medium text-slate-400 block mb-1">
-                  Shipping Method
-                </label>
-                <select
-                  value={formData.shipping_mode}
-                  onChange={(e) => setFormData({ ...formData, shipping_mode: e.target.value })}
-                  className="input-saas w-full text-xs"
-                >
-                  <option value="Standard Class">Standard Class (4-day SLA)</option>
-                  <option value="Second Class">Second Class (2-day SLA)</option>
-                  <option value="First Class">First Class (1-day SLA)</option>
-                  <option value="Same Day">Same Day (0-day SLA)</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="text-[11px] font-medium text-slate-400 block mb-1">
-                  Order Placement Hour (0 - 23)
-                </label>
-                <input
-                  type="number"
-                  min="0"
-                  max="23"
-                  value={formData.order_hour}
-                  onChange={(e) => setFormData({ ...formData, order_hour: Number(e.target.value) })}
-                  className="input-saas w-full text-xs"
-                />
-              </div>
+          <div className="border-b border-line bg-sunken px-4 py-2">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="eyebrow mr-1">Load an example</span>
+              {PRESETS.map((p) => (
+                <button key={p.id} type="button" onClick={() => loadPreset(p.id)} className="btn btn-secondary btn-sm">
+                  {p.label}
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* Section 2: Destination & Routing */}
-          <div className="space-y-3 pt-2 border-t border-white/5">
-            <h3 className="text-xs font-semibold text-sky-400 uppercase tracking-wider flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5" />
-              2. Destination & Routing
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="text-[11px] font-medium text-slate-400 block mb-1">
-                  Destination Market
-                </label>
-                <select
-                  value={formData.market}
-                  onChange={(e) => setFormData({ ...formData, market: e.target.value })}
-                  className="input-saas w-full text-xs"
-                >
-                  <option value="LATAM">Latin America (LATAM)</option>
-                  <option value="Europe">Europe</option>
-                  <option value="Pacific Asia">Pacific Asia</option>
-                  <option value="USCA">US & Canada</option>
-                  <option value="Africa">Africa</option>
-                </select>
+          <div className="space-y-5 p-4">
+            <fieldset>
+              <legend className="eyebrow mb-2">Shipping</legend>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <Field label="Shipping mode" htmlFor="f-mode">
+                  <select
+                    id="f-mode"
+                    value={formData.shipping_mode}
+                    onChange={(e) => setFormData({ ...formData, shipping_mode: e.target.value })}
+                    className="input-saas w-full"
+                  >
+                    <option value="Standard Class">Standard Class · promised 4 days</option>
+                    <option value="Second Class">Second Class · promised 2 days</option>
+                    <option value="First Class">First Class · promised 1 day</option>
+                    <option value="Same Day">Same Day · promised same day</option>
+                  </select>
+                </Field>
+                <Field label="Hour order was placed" hint="0–23" htmlFor="f-hour">
+                  <input
+                    id="f-hour"
+                    type="number"
+                    min="0"
+                    max="23"
+                    value={formData.order_hour}
+                    onChange={(e) => setFormData({ ...formData, order_hour: Number(e.target.value) })}
+                    className="input-saas w-full font-mono"
+                  />
+                </Field>
               </div>
+            </fieldset>
 
-              <div>
-                <label className="text-[11px] font-medium text-slate-400 block mb-1">
-                  Destination City
-                </label>
-                <input
-                  type="text"
-                  value={formData.order_city || ''}
-                  onChange={(e) => setFormData({ ...formData, order_city: e.target.value })}
-                  placeholder="e.g. Bogota, Paris, Chicago"
-                  className="input-saas w-full text-xs"
-                />
+            <fieldset className="border-t border-line pt-4">
+              <legend className="eyebrow float-left mb-2 w-full">Destination and customer</legend>
+              <div className="clear-both grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <Field label="Market" htmlFor="f-market">
+                  <select
+                    id="f-market"
+                    value={formData.market}
+                    onChange={(e) => setFormData({ ...formData, market: e.target.value })}
+                    className="input-saas w-full"
+                  >
+                    <option value="LATAM">Latin America</option>
+                    <option value="Europe">Europe</option>
+                    <option value="Pacific Asia">Pacific Asia</option>
+                    <option value="USCA">US and Canada</option>
+                    <option value="Africa">Africa</option>
+                  </select>
+                </Field>
+                <Field label="Destination city" htmlFor="f-city">
+                  <input
+                    id="f-city"
+                    type="text"
+                    value={formData.order_city || ''}
+                    onChange={(e) => setFormData({ ...formData, order_city: e.target.value })}
+                    placeholder="Bogota"
+                    className="input-saas w-full"
+                  />
+                </Field>
+                <Field label="Customer state" htmlFor="f-state">
+                  <input
+                    id="f-state"
+                    type="text"
+                    value={formData.customer_state || ''}
+                    onChange={(e) => setFormData({ ...formData, customer_state: e.target.value })}
+                    placeholder="CA"
+                    className="input-saas w-full"
+                  />
+                </Field>
+                <Field label="Customer segment" htmlFor="f-seg">
+                  <select
+                    id="f-seg"
+                    value={formData.customer_segment}
+                    onChange={(e) => setFormData({ ...formData, customer_segment: e.target.value })}
+                    className="input-saas w-full"
+                  >
+                    <option value="Consumer">Consumer</option>
+                    <option value="Corporate">Corporate</option>
+                    <option value="Home Office">Home Office</option>
+                  </select>
+                </Field>
               </div>
+            </fieldset>
 
-              <div>
-                <label className="text-[11px] font-medium text-slate-400 block mb-1">
-                  Customer State
-                </label>
-                <input
-                  type="text"
-                  value={formData.customer_state || ''}
-                  onChange={(e) => setFormData({ ...formData, customer_state: e.target.value })}
-                  placeholder="e.g. CA, NY, FL"
-                  className="input-saas w-full text-xs"
-                />
+            <fieldset className="border-t border-line pt-4">
+              <legend className="eyebrow float-left mb-2 w-full">Basket</legend>
+              <div className="clear-both grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <Field label="Order value (USD)" htmlFor="f-value">
+                  <input
+                    id="f-value"
+                    type="number"
+                    step="0.01"
+                    min="1"
+                    value={formData.order_total_value}
+                    onChange={(e) => setFormData({ ...formData, order_total_value: Number(e.target.value) })}
+                    className="input-saas w-full font-mono"
+                  />
+                </Field>
+                <Field label="Units" htmlFor="f-units">
+                  <input
+                    id="f-units"
+                    type="number"
+                    min="1"
+                    value={formData.total_quantity}
+                    onChange={(e) => setFormData({ ...formData, total_quantity: Number(e.target.value) })}
+                    className="input-saas w-full font-mono"
+                  />
+                </Field>
+                <Field label="Distinct products" htmlFor="f-skus">
+                  <input
+                    id="f-skus"
+                    type="number"
+                    min="1"
+                    value={formData.items_in_order}
+                    onChange={(e) => setFormData({ ...formData, items_in_order: Number(e.target.value) })}
+                    className="input-saas w-full font-mono"
+                  />
+                </Field>
               </div>
-
-              <div>
-                <label className="text-[11px] font-medium text-slate-400 block mb-1">
-                  Customer Segment
-                </label>
-                <select
-                  value={formData.customer_segment}
-                  onChange={(e) => setFormData({ ...formData, customer_segment: e.target.value })}
-                  className="input-saas w-full text-xs"
-                >
-                  <option value="Consumer">Consumer</option>
-                  <option value="Corporate">Corporate</option>
-                  <option value="Home Office">Home Office</option>
-                </select>
-              </div>
-            </div>
+            </fieldset>
           </div>
 
-          {/* Section 3: Commercial Basket Scale */}
-          <div className="space-y-3 pt-2 border-t border-white/5">
-            <h3 className="text-xs font-semibold text-sky-400 uppercase tracking-wider flex items-center gap-1.5">
-              <DollarSign className="w-3.5 h-3.5" />
-              3. Commercial Basket Scale
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label className="text-[11px] font-medium text-slate-400 block mb-1">
-                  Net Order Value ($)
-                </label>
-                <input
-                  type="number"
-                  step="0.01"
-                  min="1"
-                  value={formData.order_total_value}
-                  onChange={(e) => setFormData({ ...formData, order_total_value: Number(e.target.value) })}
-                  className="input-saas w-full text-xs font-mono"
-                />
-              </div>
-
-              <div>
-                <label className="text-[11px] font-medium text-slate-400 block mb-1">
-                  Total Item Units
-                </label>
-                <input
-                  type="number"
-                  min="1"
-                  value={formData.total_quantity}
-                  onChange={(e) => setFormData({ ...formData, total_quantity: Number(e.target.value) })}
-                  className="input-saas w-full text-xs font-mono"
-                />
-              </div>
-
-              <div>
-                <label className="text-[11px] font-medium text-slate-400 block mb-1">
-                  Unique SKUs
-                </label>
-                <input
-                  type="number"
-                  min="1"
-                  value={formData.items_in_order}
-                  onChange={(e) => setFormData({ ...formData, items_in_order: Number(e.target.value) })}
-                  className="input-saas w-full text-xs font-mono"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Submit Action Bar */}
-          <div className="pt-4 border-t border-white/5 flex items-center justify-between">
-            <button
-              type="button"
-              onClick={() => loadPreset('standard-bulk')}
-              className="text-xs text-slate-400 hover:text-white flex items-center gap-1 transition-colors"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Reset Defaults</span>
+          <div className="flex items-center justify-between border-t border-line bg-sunken px-4 py-3">
+            <button type="button" onClick={() => loadPreset('standard-bulk')} className="btn btn-ghost btn-sm">
+              <RotateCcw className="h-3.5 w-3.5" />
+              Reset
             </button>
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold px-5 py-2.5 text-xs transition-colors shadow-sm disabled:opacity-50 flex items-center gap-2"
-            >
-              {loading ? (
-                <>
-                  <RotateCcw className="w-3.5 h-3.5 animate-spin" />
-                  <span>Evaluating Risk...</span>
-                </>
-              ) : (
-                <>
-                  <Gauge className="w-3.5 h-3.5" />
-                  <span>Assess Shipment Risk</span>
-                </>
-              )}
+            <button type="submit" disabled={loading} className="btn btn-primary">
+              {loading ? <RotateCcw className="h-4 w-4 animate-spin" /> : <Gauge className="h-4 w-4" />}
+              {loading ? 'Scoring…' : 'Score this order'}
             </button>
           </div>
         </form>
 
-        {/* Right Output: Professional Assessment Result (5 Cols) */}
-        <div className="lg:col-span-5 space-y-4">
+        {/* Result */}
+        <div className="space-y-4 lg:sticky lg:top-[4.75rem] lg:col-span-5">
           {error && (
-            <div className="p-4 rounded-lg bg-rose-500/10 border border-rose-500/20 text-xs text-rose-300 flex items-start gap-2.5">
-              <AlertCircle className="w-4 h-4 shrink-0 text-rose-400 mt-0.5" />
+            <div role="alert" className="flex items-start gap-2.5 rounded-md border border-risk-critical/40 bg-risk-critical/5 p-3 text-xs">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-risk-critical" />
               <div>
-                <strong className="block font-semibold">Assessment Error</strong>
-                <span>{error}</span>
+                <p className="font-medium text-ink">The order could not be scored</p>
+                <p className="mt-0.5 text-ink-muted">{error}</p>
               </div>
             </div>
           )}
 
-          {result ? (
-            <div className="surface-card p-6 space-y-5 border-white/10 shadow-xl">
-              {/* Header Status */}
-              <div className="flex items-center justify-between pb-4 border-b border-white/5">
-                <div>
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 block">
-                    Pre-Dispatch Risk Assessment
-                  </span>
-                  <h3 className="text-xl font-bold text-white tracking-tight mt-0.5">
-                    {result.risk_category}
-                  </h3>
+          {result && level ? (
+            <section className="surface-card" aria-live="polite" aria-labelledby="result-title">
+              <div className="px-4 pb-4 pt-3.5">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <h2 id="result-title" className="eyebrow">Delay probability</h2>
+                    <p className="mt-1 font-mono text-[40px] font-medium leading-none tracking-tight text-ink tabular-nums">
+                      {(result.predicted_probability * 100).toFixed(1)}
+                      <span className="text-2xl text-ink-faint">%</span>
+                    </p>
+                  </div>
+                  <div className="pt-1 text-right">
+                    <RiskBadge category={result.risk_category} size="lg" />
+                    <p className={`mt-1.5 text-xs ${flagged ? 'font-medium text-ink' : 'text-ink-muted'}`}>
+                      {flagged ? 'Needs dispatcher review' : 'No review needed'}
+                    </p>
+                  </div>
                 </div>
-                <RiskBadge category={result.risk_category} size="lg" />
+
+                {/* Probability scale with the review threshold from Settings */}
+                <div className="mt-4">
+                  <div className="relative h-2 rounded-sm bg-sunken">
+                    <div
+                      className={`h-full rounded-sm transition-[width] duration-500 ${level.fill}`}
+                      style={{ width: `${Math.min(100, result.predicted_probability * 100)}%` }}
+                    />
+                    <div
+                      className="absolute -bottom-1 -top-1 w-px bg-ink"
+                      style={{ left: `${decisionThreshold * 100}%` }}
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <div className="relative mt-1.5 h-4 font-mono text-2xs text-ink-faint">
+                    <span className="absolute left-0">0%</span>
+                    <span className="absolute -translate-x-1/2 text-ink-muted" style={{ left: `${decisionThreshold * 100}%` }}>
+                      review at {Math.round(decisionThreshold * 100)}%
+                    </span>
+                    <span className="absolute right-0">100%</span>
+                  </div>
+                </div>
+
+                <p className="mt-3 text-[13px] leading-relaxed text-ink-muted">{result.explanation_summary}</p>
               </div>
 
-              {/* Gauge & Probability */}
-              <div className="space-y-2">
-                <div className="flex items-baseline justify-between text-xs">
-                  <span className="text-slate-400 font-medium">Estimated Delay Probability:</span>
-                  <span className="text-2xl font-bold font-mono text-white">
-                    {(result.predicted_probability * 100).toFixed(1)}%
-                  </span>
+              {/* Drivers: diverging bars from a center line */}
+              <div className="border-t border-line px-4 py-3.5">
+                <div className="flex items-baseline justify-between">
+                  <h3 className="text-[13px] font-semibold text-ink">What drives this score</h3>
+                  <div className="flex items-center gap-3 text-2xs text-ink-muted">
+                    <span className="flex items-center gap-1">
+                      <span className="h-2 w-2 rounded-[1px] bg-risk-low" aria-hidden="true" /> Lowers
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <span className="h-2 w-2 rounded-[1px] bg-risk-critical" aria-hidden="true" /> Raises
+                    </span>
+                  </div>
                 </div>
-
-                {/* Probability Bar */}
-                <div className="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden relative">
-                  <div
-                    className={`h-full transition-all duration-500 ${
-                      result.predicted_probability >= 0.75
-                        ? 'bg-rose-500'
-                        : result.predicted_probability >= decisionThreshold
-                        ? 'bg-amber-500'
-                        : 'bg-emerald-500'
-                    }`}
-                    style={{ width: `${Math.min(100, result.predicted_probability * 100)}%` }}
-                  />
-                  {/* Review threshold from Settings */}
-                  <div
-                    className="absolute top-0 bottom-0 w-0.5 bg-white/80"
-                    style={{ left: `${decisionThreshold * 100}%` }}
-                    title={`Review threshold (${Math.round(decisionThreshold * 100)}%)`}
-                  />
-                </div>
-
-                <div className="flex items-center justify-between text-[10px] text-slate-500">
-                  <span>0% (On-Time)</span>
-                  <span className="text-slate-400">
-                    {result.predicted_probability >= decisionThreshold ? 'Flagged for review' : 'Below review threshold'} (
-                    {Math.round(decisionThreshold * 100)}%)
-                  </span>
-                  <span>100% (Delayed)</span>
-                </div>
-              </div>
-
-              {/* Plain English Assessment */}
-              <div className="rounded-lg bg-black/20 p-3.5 border border-white/5 text-xs text-slate-300 leading-relaxed">
-                <p>{result.explanation_summary}</p>
-              </div>
-
-              {/* Contributing Risk Factors (SHAP Forces) */}
-              <div className="space-y-2.5">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                  Top Contributing Risk Signals
-                </h4>
-                <div className="space-y-1.5">
-                  {result.feature_contributions.slice(0, 4).map((fc, idx) => {
-                    const isPositive = fc.direction === 'increases_risk';
+                <ul className="mt-3 space-y-3">
+                  {drivers.map((fc, idx) => {
+                    const raises = fc.direction === 'increases_risk';
+                    const pct = (Math.abs(fc.contribution) / maxAbs) * 50;
                     return (
-                      <div
-                        key={idx}
-                        className="p-2.5 rounded bg-black/20 border border-white/5 flex items-center justify-between text-xs"
-                      >
-                        <div className="flex items-center gap-2">
-                          <span
-                            className={`w-1.5 h-1.5 rounded-full ${
-                              isPositive ? 'bg-rose-400' : 'bg-emerald-400'
-                            }`}
-                          />
-                          <div>
-                            <span className="text-white font-medium block">
-                              {fc.feature_label}
-                            </span>
-                            <span className="text-[10px] text-slate-400">
-                              {fc.description}
-                            </span>
-                          </div>
+                      <li key={idx}>
+                        <div className="flex items-baseline justify-between gap-3 text-xs">
+                          <span className="font-medium text-ink">{fc.feature_label}</span>
+                          <span className="font-mono text-ink-muted tabular-nums">
+                            {raises ? '+' : '−'}
+                            {Math.abs(fc.contribution).toFixed(2)}
+                          </span>
                         </div>
-                        <span
-                          className={`font-mono text-xs font-semibold ${
-                            isPositive ? 'text-rose-400' : 'text-emerald-400'
-                          }`}
-                        >
-                          {isPositive ? '+' : ''}
-                          {fc.contribution.toFixed(2)}
-                        </span>
-                      </div>
+                        <div className="relative mt-1 h-1.5 rounded-sm bg-sunken" title={fc.description}>
+                          <div className="absolute inset-y-[-2px] left-1/2 w-px bg-line-strong" aria-hidden="true" />
+                          <div
+                            className={`absolute inset-y-0 ${raises ? 'left-1/2 rounded-r-sm bg-risk-critical' : 'right-1/2 rounded-l-sm bg-risk-low'}`}
+                            style={{ width: `${pct}%` }}
+                          />
+                        </div>
+                        <p className="mt-1 text-2xs text-ink-faint">{fc.description}</p>
+                      </li>
                     );
                   })}
-                </div>
+                </ul>
               </div>
 
-              {/* Suggested Operational Actions */}
-              <div className="rounded-lg bg-sky-500/5 p-3.5 border border-sky-500/20 text-xs space-y-1.5">
-                <span className="font-semibold text-sky-400 flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  Suggested Dispatch Actions
-                </span>
-                <p className="text-[11px] text-slate-300 leading-normal">
+              <div className="border-t border-line bg-sunken px-4 py-3 text-xs">
+                <p className="font-medium text-ink">Suggested action</p>
+                <p className="mt-0.5 leading-relaxed text-ink-muted">
                   {result.risk_category === 'Critical Risk' || result.risk_category === 'High Risk'
-                    ? 'Review customer promise immediately. Consider expedited linehaul routing or notifying customer service of likely next-day fulfillment.'
-                    : 'Standard dispatch schedule acceptable. Ensure routine warehouse staging and manifest release.'}
+                    ? 'Review the delivery promise now. Consider faster linehaul routing, or tell customer service to expect next-day delivery.'
+                    : 'The standard dispatch schedule is fine. Stage and release the order as usual.'}
                 </p>
               </div>
-            </div>
+            </section>
           ) : (
-            <div className="surface-card p-10 text-center text-slate-400 space-y-3">
-              <div className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center mx-auto text-slate-500">
-                <Gauge className="w-6 h-6" />
-              </div>
-              <h3 className="text-sm font-semibold text-white">Ready for Risk Evaluation</h3>
-              <p className="text-xs text-slate-400 max-w-sm mx-auto leading-relaxed">
-                Configure the order attributes on the left and submit to generate a pre-dispatch delay probability and plain-language risk factors.
+            <section className="surface-card px-6 py-10 text-center">
+              <Gauge className="mx-auto h-6 w-6 text-ink-faint" aria-hidden="true" />
+              <h2 className="mt-3 text-sm font-semibold text-ink">No score yet</h2>
+              <p className="mx-auto mt-1 max-w-xs text-xs leading-relaxed text-ink-muted">
+                Fill in the order, or load an example, then select <span className="font-medium text-ink">Score this order</span>. You’ll
+                see the delay probability and what drives it.
               </p>
-            </div>
+            </section>
           )}
         </div>
       </div>
@@ -567,3 +451,17 @@ export const RiskAssessmentPage: React.FC<RiskAssessmentPageProps> = ({ initialO
   );
 };
 
+const Field: React.FC<{ label: string; hint?: string; htmlFor: string; children: React.ReactNode }> = ({
+  label,
+  hint,
+  htmlFor,
+  children,
+}) => (
+  <div>
+    <label htmlFor={htmlFor} className="mb-1 flex items-baseline justify-between text-xs font-medium text-ink-muted">
+      {label}
+      {hint && <span className="font-normal text-ink-faint">{hint}</span>}
+    </label>
+    {children}
+  </div>
+);

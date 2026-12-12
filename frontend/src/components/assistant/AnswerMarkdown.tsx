@@ -25,14 +25,14 @@ export const AnswerMarkdown: React.FC<AnswerMarkdownProps> = ({ text, onCitation
                 type="button"
                 onClick={() => onCitation?.(number)}
                 aria-label={`Show source ${number}`}
-                className="mx-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded bg-sky-500/15 px-1 align-text-top text-[10px] font-semibold text-sky-300 hover:bg-sky-500/30 transition-colors"
+                className="mx-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded bg-accent/15 px-1 align-text-top text-[10px] font-semibold text-accent hover:bg-accent/30 transition-colors"
               >
                 {number}
               </button>
             );
           }
           return (
-            <a href={href} target="_blank" rel="noreferrer" className="text-sky-400 hover:underline">
+            <a href={href} target="_blank" rel="noreferrer" className="text-accent hover:underline">
               {children}
             </a>
           );

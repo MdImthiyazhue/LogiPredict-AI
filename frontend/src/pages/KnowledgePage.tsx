@@ -79,7 +79,7 @@ export const KnowledgePage: React.FC = () => {
   return (
     <div className="space-y-6">
       {error && (
-        <p role="alert" className="flex items-center gap-2 rounded-lg border border-rose-500/20 bg-rose-500/5 px-4 py-3 text-xs text-rose-300">
+        <p role="alert" className="flex items-center gap-2 rounded-lg border border-risk-critical/20 bg-risk-critical/5 px-4 py-3 text-xs text-risk-critical">
           <AlertCircle className="h-4 w-4 shrink-0" />
           {error}
         </p>
@@ -88,8 +88,8 @@ export const KnowledgePage: React.FC = () => {
       <section className="surface-card p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="text-sm font-semibold text-white">Documents</h2>
-            <p className="mt-0.5 text-xs text-slate-400">
+            <h2 className="text-sm font-semibold text-ink">Documents</h2>
+            <p className="mt-0.5 text-xs text-ink-muted">
               {status
                 ? `${documents?.length ?? 0} documents in ${status.chunks} passages, ${status.retrieval} search${
                     status.reranker_model ? ' with reranking' : ''
@@ -110,17 +110,17 @@ export const KnowledgePage: React.FC = () => {
               type="button"
               disabled={uploading}
               onClick={() => fileRef.current?.click()}
-              className="flex items-center gap-1.5 rounded-lg bg-sky-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-sky-400 disabled:opacity-50"
+              className="btn btn-primary flex items-center gap-1.5"
             >
               {uploading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Upload className="h-3.5 w-3.5" />}
               {uploading ? 'Adding document' : 'Add document'}
             </button>
-            <p className="mt-1 text-right text-[10px] text-slate-500">PDF, Markdown or text, up to 10 MB</p>
+            <p className="mt-1 text-right text-[10px] text-ink-faint">PDF, Markdown or text, up to 10 MB</p>
           </div>
         </div>
 
         {status?.error && (
-          <p className="mt-3 rounded-md border border-amber-500/20 bg-amber-500/5 px-3 py-2 text-xs text-amber-200">
+          <p className="mt-3 rounded-md border border-risk-moderate/20 bg-risk-moderate/5 px-3 py-2 text-xs text-risk-moderate">
             The embedding model could not be loaded, so only keyword search is available. Connect to the internet and
             restart the backend to download it.
           </p>
@@ -128,31 +128,31 @@ export const KnowledgePage: React.FC = () => {
 
         {documents === null ? (
           !error && (
-            <p className="mt-5 flex items-center gap-2 text-xs text-slate-400">
-              <Loader2 className="h-4 w-4 animate-spin text-sky-400" />
+            <p className="mt-5 flex items-center gap-2 text-xs text-ink-muted">
+              <Loader2 className="h-4 w-4 animate-spin text-accent" />
               Loading documents
             </p>
           )
         ) : (
-          <ul className="mt-4 divide-y divide-white/5">
+          <ul className="mt-4 divide-y divide-line">
             {documents.map((document) => (
               <li key={document.source} className="flex items-center gap-3 py-2.5 text-xs">
-                <FileText className="h-4 w-4 shrink-0 text-slate-500" />
+                <FileText className="h-4 w-4 shrink-0 text-ink-faint" />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-medium text-slate-200">{document.title}</p>
-                  <p className="truncate text-[11px] text-slate-500">
+                  <p className="truncate font-medium text-ink">{document.title}</p>
+                  <p className="truncate text-[11px] text-ink-faint">
                     {document.chunks} {document.chunks === 1 ? 'passage' : 'passages'} · {document.source}
                   </p>
                 </div>
                 <span className="flex shrink-0 justify-end sm:w-28">
                   {!document.uploaded ? (
-                    <span className="text-slate-500">Built in</span>
+                    <span className="text-ink-faint">Built in</span>
                   ) : confirming === document.source ? (
                     <span className="flex items-center gap-2">
-                      <button type="button" onClick={() => remove(document)} className="font-semibold text-rose-400 hover:underline">
+                      <button type="button" onClick={() => remove(document)} className="font-semibold text-risk-critical hover:underline">
                         Delete
                       </button>
-                      <button type="button" onClick={() => setConfirming(null)} className="text-slate-400 hover:underline">
+                      <button type="button" onClick={() => setConfirming(null)} className="text-ink-muted hover:underline">
                         Keep
                       </button>
                     </span>
@@ -161,7 +161,7 @@ export const KnowledgePage: React.FC = () => {
                       type="button"
                       onClick={() => setConfirming(document.source)}
                       aria-label={`Delete ${document.title}`}
-                      className="rounded p-1.5 text-slate-400 hover:bg-white/5 hover:text-rose-400"
+                      className="rounded p-1.5 text-ink-muted hover:bg-sunken hover:text-risk-critical"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -174,8 +174,8 @@ export const KnowledgePage: React.FC = () => {
       </section>
 
       <section className="surface-card p-5">
-        <h2 className="text-sm font-semibold text-white">Test a search</h2>
-        <p className="mt-0.5 text-xs text-slate-400">See which passages the assistant would read for a question.</p>
+        <h2 className="text-sm font-semibold text-ink">Test a search</h2>
+        <p className="mt-0.5 text-xs text-ink-muted">See which passages the assistant would read for a question.</p>
         <form onSubmit={search} className="mt-3 flex gap-2">
           <input
             type="text"
@@ -189,7 +189,7 @@ export const KnowledgePage: React.FC = () => {
           <button
             type="submit"
             disabled={searching || query.trim().length < 2}
-            className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-4 text-xs font-semibold text-slate-200 hover:bg-white/10 disabled:opacity-40"
+            className="btn btn-secondary flex items-center gap-1.5"
           >
             {searching ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Search className="h-3.5 w-3.5" />}
             Search
@@ -197,16 +197,16 @@ export const KnowledgePage: React.FC = () => {
         </form>
         {hits && (
           <ol className="mt-4 space-y-3">
-            {hits.length === 0 && <li className="text-xs text-slate-400">No passages matched.</li>}
+            {hits.length === 0 && <li className="text-xs text-ink-muted">No passages matched.</li>}
             {hits.map((hit, index) => (
-              <li key={index} className="rounded-lg border border-white/5 bg-black/20 p-3.5 text-xs text-slate-300">
+              <li key={index} className="rounded-lg border border-line bg-sunken p-3.5 text-xs text-ink-muted">
                 <div className="mb-2 flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="font-medium text-slate-100">{hit.title}</p>
-                    {hit.section && <p className="text-[11px] text-slate-500">{hit.section}</p>}
+                    <p className="font-medium text-ink">{hit.title}</p>
+                    {hit.section && <p className="text-[11px] text-ink-faint">{hit.section}</p>}
                   </div>
                   {status?.reranker_model && (
-                    <span className="shrink-0 tabular-nums text-slate-400">Relevance {Math.round(hit.score * 100)}%</span>
+                    <span className="shrink-0 tabular-nums text-ink-muted">Relevance {Math.round(hit.score * 100)}%</span>
                   )}
                 </div>
                 <div className="max-h-48 overflow-y-auto">
