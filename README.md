@@ -13,6 +13,8 @@ LogiPredict AI scores an order the moment it is placed, explains what drives the
 - **Browse 62,894 past orders** and filter by shipping mode, market and outcome.
 - **Ask questions**, such as "Which shipping mode should I use for an order placed at 3pm?" or "What happened to order 5521?"
 - **Add your own documents** (PDF, Markdown or text), and the assistant will search and cite them.
+- **Work through recommended actions**, such as orders whose delivery promise should be changed before dispatch.
+- **Use light or dark mode.** The dashboard follows your system setting, and you can switch it in the sidebar.
 
 | Overview | Risk assessment |
 |---|---|
@@ -78,6 +80,8 @@ flowchart LR
 
 **The model** is a CatBoost classifier trained on orders from 2015 and 2016, tuned on early 2017 and tested on everything after that. It only sees what is known when an order is placed, so nothing leaks in from after dispatch.
 
+**The dashboard** is React, TypeScript and Tailwind CSS, built on a small set of design tokens so every page shares the same colors, type and spacing in both themes. Color is kept for risk: each risk level is shown as a four-bar meter with a label, so it reads without relying on color, and the risk colors were checked for color-blind separation. The rules are written up in [frontend/DESIGN.md](frontend/DESIGN.md).
+
 **The assistant** is an agent with seven tools. It can look up an order, calculate statistics, run the model, compare shipping modes, search documents, or write its own SQL. Those queries are checked first and run on a read-only connection with a time limit, so a bad one cannot change the data.
 
 **Document search** combines vector search (Chroma) with keyword search (BM25), then uses a small reranking model to put the best passages first. On 34 test questions, reranking raised the share with the answer in the top five from 82% to 94%. Those questions also guided the tuning, so treat the number as optimistic. Details are in the [retrieval evaluation](reports/rag_evaluation.md).
@@ -107,7 +111,7 @@ So this is a good place to explore delay prediction, not something to reroute re
 
 ```
 backend/      FastAPI app, with the assistant in backend/app/ai
-frontend/     React and TypeScript dashboard
+frontend/     React and TypeScript dashboard (design system in frontend/DESIGN.md)
 src/          Data cleaning, feature engineering and model code
 scripts/      Training and evaluation
 models/       Trained models
